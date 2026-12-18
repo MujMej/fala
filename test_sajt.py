@@ -98,19 +98,19 @@ with sync_playwright() as p:
 
     # 4. dodavanje u korpu
     card = pg.locator('.card[data-id="scrub-paculi-zalfija"]')
-    card.locator("[data-size]").select_option("1")          # 300 g
+    card.locator("[data-size]").select_option("1")          # 350 g
     card.locator("[data-add]").click(); card.locator("[data-add]").click()
     pg.click("#openCart")
     check("Korpa broji 2 komada", pg.inner_text("#count") == "2")
-    check("Cijena 2 × piling 300 g = 42 KM", pg.inner_text("#s-items") == "42 KM", pg.inner_text("#s-items"))
+    check("Cijena 2 × piling 350 g = 50 KM", pg.inner_text("#s-items") == "50 KM", pg.inner_text("#s-items"))
 
     # 5. poštarina i pakovanje
     pg.select_option("#f-ship", "post"); pg.select_option("#f-pay", "cod")
-    check("Pošta pouzećem dodaje 10 KM", pg.inner_text("#s-total") == "52 KM", pg.inner_text("#s-total"))
+    check("Pošta pouzećem dodaje 10 KM", pg.inner_text("#s-total") == "60 KM", pg.inner_text("#s-total"))
     pg.select_option("#f-pay", "bank")
-    check("Pošta uz uplatu dodaje 8 KM", pg.inner_text("#s-total") == "50 KM", pg.inner_text("#s-total"))
+    check("Pošta uz uplatu dodaje 8 KM", pg.inner_text("#s-total") == "58 KM", pg.inner_text("#s-total"))
     pg.select_option("#f-gift", "5")
-    check("Poklon pakovanje s karticom dodaje 5 KM", pg.inner_text("#s-total") == "55 KM", pg.inner_text("#s-total"))
+    check("Poklon pakovanje s karticom dodaje 5 KM", pg.inner_text("#s-total") == "63 KM", pg.inner_text("#s-total"))
 
     # 6. provjera forme
     pg.click("#send", modifiers=[]) if False else None
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     pg.fill("#f-addr", "Ulica 1"); pg.fill("#f-city", "Banja Luka"); pg.fill("#f-note", "Za mamu")
     m = msg_of(pg)
     check("WhatsApp poruka ima proizvod, količinu i ukupno",
-          "2 × Piling: pačuli i žalfija, 300 g = 42 KM" in m and "Ukupno: 55 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
+          "2 × Piling: pačuli i žalfija, 350 g = 50 KM" in m and "Ukupno: 63 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
     check("Poruka ide na WhatsApp broj iz podešavanja", pg.get_attribute("#send", "href").startswith("https://wa.me/387"))
 
     # 7. količina na nulu briše stavku
@@ -133,13 +133,13 @@ with sync_playwright() as p:
 
     # 8. pokušaj podmetanja lažne cijene i koda kroz preglednik
     pg.evaluate("""localStorage.setItem('fala-korpa', JSON.stringify([
-      {id:'scrub-citrus', variant:'Citrus', size:'300 g', qty:3, price:0, name:'<img src=x onerror=alert(1)>'},
+      {id:'scrub-citrus', variant:'Citrus', size:'350 g', qty:3, price:0, name:'<img src=x onerror=alert(1)>'},
       {id:'nepostoji', qty:1, price:-100},
       {id:'acc-washcloth', qty:1000}
     ]))""")
     dialogs = []; pg.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
     pg.reload(); pg.wait_for_load_state("networkidle"); pg.click("#openCart"); pg.wait_for_timeout(200)
-    check("Izmijenjena cijena se ignoriše (3 × 21 + 99 × 5 = 558 KM)", pg.inner_text("#s-items") == "558 KM", pg.inner_text("#s-items"))
+    check("Izmijenjena cijena se ignoriše (3 × 25 + 99 × 5 = 570 KM)", pg.inner_text("#s-items") == "570 KM", pg.inner_text("#s-items"))
     check("Nepostojeći proizvod se izbacuje iz korpe", pg.locator(".item").count() == 2)
     check("Podmetnuti kod se ne izvršava", not dialogs and pg.locator(".item img[src='x']").count() == 0)
     pg.evaluate("localStorage.clear()")

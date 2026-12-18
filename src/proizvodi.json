@@ -85,12 +85,26 @@
   },
   {
    "id": "balm-regular-55g",
-   "name": "Balzam vanilija, umućeni",
+   "name": "Balzam",
    "price": 15,
-   "size": "65 g",
-   "desc": "Melem od kamilice, umućen kao krem, s mirisom vanilije.",
-   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak, umućeni kad se ohlade. Mekan je, lako se razmazuje i miriše na vaniliju.",
-   "image": "images/balzam-vanilija.png"
+   "size": "100 g",
+   "desc": "Umućeni balzam od kamilice, mekan kao krem, s mirisom vanilije.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak, umućeni kad se ohlade, s eteričnim uljem vanilije. Ista tegla kao za pilinge: 100, 350 ili 500 g.",
+   "image": "images/balsam55g.png",
+   "sizeOptions": [
+    {
+     "label": "100 g",
+     "price": 15
+    },
+    {
+     "label": "350 g",
+     "price": 53
+    },
+    {
+     "label": "500 g",
+     "price": 75
+    }
+   ]
   }
  ],
  "refillBaths": [
@@ -182,8 +196,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Topla citrusno-biljna kombinacija za energičan ritual njege.",
@@ -191,7 +209,8 @@
    "image": "images/piling-narandza-ruzmarinM.png",
    "sizeImages": {
     "100 g": "images/piling-narandza-ruzmarinM.png",
-    "300 g": "images/piling-narandza-ruzmarinL.png"
+    "350 g": "images/piling-narandza-ruzmarinL.png",
+    "500 g": "images/piling-narandza-ruzmarinL.png"
    }
   },
   {
@@ -205,8 +224,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Biljni i aromatični piling sa dubljim, zemljanim tonovima.",
@@ -214,7 +237,8 @@
    "image": "images/piling-paculi-zalfijaM.png",
    "sizeImages": {
     "100 g": "images/piling-paculi-zalfijaM.png",
-    "300 g": "images/piling-paculi-zalfijaM.png"
+    "350 g": "images/piling-paculi-zalfijaM.png",
+    "500 g": "images/piling-paculi-zalfijaM.png"
    }
   },
   {
@@ -228,8 +252,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Cvjetni piling za nježan i luksuzan osjećaj na koži.",
@@ -237,7 +265,8 @@
    "image": "images/piling-hibiskus-ruza-jasminM.png",
    "sizeImages": {
     "100 g": "images/piling-hibiskus-ruza-jasminM.png",
-    "300 g": "images/piling-hibiskus-ruža-jasminL.png"
+    "350 g": "images/piling-hibiskus-ruža-jasminL.png",
+    "500 g": "images/piling-hibiskus-ruža-jasminL.png"
    }
   },
   {
@@ -251,8 +280,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Svjež i vedar citrus piling za osjećaj čistoće i energije.",
@@ -260,7 +293,8 @@
    "image": "images/piling-citrusM.png",
    "sizeImages": {
     "100 g": "images/piling-citrusM.png",
-    "300 g": "images/piling-citrus.png"
+    "350 g": "images/piling-citrus.png",
+    "500 g": "images/piling-citrus.png"
    }
   },
   {
@@ -274,8 +308,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Osvježavajući piling sa citrusnom svježinom i toplom notom đumbira.",
@@ -283,7 +321,8 @@
    "image": "images/piling-limun-djumbir-zelenicajM.png",
    "sizeImages": {
     "100 g": "images/piling-limun-djumbir-zelenicajM.png",
-    "300 g": "images/piling-limun-djumbir-zelenicajL.png"
+    "350 g": "images/piling-limun-djumbir-zelenicajL.png",
+    "500 g": "images/piling-limun-djumbir-zelenicajL.png"
    }
   },
   {
@@ -297,8 +336,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Osvježavajući piling za osjećaj čistoće i hlađenja.",
@@ -306,7 +349,8 @@
    "image": "images/piling-pepermintM.png",
    "sizeImages": {
     "100 g": "images/piling-pepermintM.png",
-    "300 g": "images/piling-pepermintL.png"
+    "350 g": "images/piling-pepermintL.png",
+    "500 g": "images/piling-pepermintL.png"
    }
   },
   {
@@ -320,8 +364,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Topla i slatkasta kombinacija za nježan spa osjećaj.",
@@ -329,7 +377,8 @@
    "image": "images/piling-vanila-kokosM.png",
    "sizeImages": {
     "100 g": "images/piling-vanila-kokosM.png",
-    "300 g": "images/piling-vanila-kokosL.png"
+    "350 g": "images/piling-vanila-kokosL.png",
+    "500 g": "images/piling-vanila-kokosL.png"
    }
   },
   {
@@ -343,8 +392,12 @@
      "price": 7
     },
     {
-     "label": "300 g",
-     "price": 21
+     "label": "350 g",
+     "price": 25
+    },
+    {
+     "label": "500 g",
+     "price": 35
     }
    ],
    "desc": "Umirujući piling za miran i nježan ritual njege.",
@@ -352,7 +405,8 @@
    "image": "images/piling-lavandaM.png",
    "sizeImages": {
     "100 g": "images/piling-lavandaM.png",
-    "300 g": "images/piling-lavandaL.png"
+    "350 g": "images/piling-lavandaL.png",
+    "500 g": "images/piling-lavandaL.png"
    }
   }
  ],
@@ -401,7 +455,7 @@
   {
    "id": "kids-duckbomb-single",
    "name": "Duckbomb patkica",
-   "price": 5,
+   "price": 3,
    "desc": "Nježna kupka za djecu.",
    "details": "Nježna kupka za djecu na bazi macerata kamilice, bez boja. Pažljivo osmišljena za mali ritual kupanja i igru.",
    "image": "images/kids-patkice-real.png"
@@ -409,7 +463,7 @@
   {
    "id": "kids-duckbomb-pack",
    "name": "Duckbomb, paket 4 patkice",
-   "price": 20,
+   "price": 12,
    "desc": "Četiri dječije kupke, za poklon ili za braću i sestre.",
    "details": "Paket sadrži 4 duckbomb kupke za djecu. Idealan kao poklon, za braću i sestre ili za više veselih kupanja.",
    "image": "images/kids-patkice-paket.png"
@@ -467,40 +521,13 @@
  ],
  "melems": [
   {
-   "id": "melem-lavanda-12g",
-   "name": "Melem lavanda",
-   "price": 8,
-   "size": "12 g",
-   "desc": "Mali melem za torbu, s eteričnim uljem lavande.",
-   "details": "Macerat kamilice, shea, kokosov maslac i pčelinji vosak, s lavandom. Za ruke, laktove i suha mjesta.",
-   "image": "images/melem-lavanda.png"
-  },
-  {
-   "id": "melem-narandza-16g",
-   "name": "Melem narandža",
-   "price": 10,
-   "size": "16 g",
-   "desc": "Mali melem s eteričnim uljem narandže.",
-   "details": "Isti melem od kamilice, shea, kokosa i pčelinjeg voska, s mirisom narandže.",
-   "image": "images/melem-narandza.png"
-  },
-  {
    "id": "guzilica-40g",
    "name": "Guz-i-lica",
    "price": 12,
    "size": "40 g",
-   "desc": "Melem za cijelo tijelo, bez mirisa.",
-   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak. Od pete do guze, bez boje, bez mirisa, bez ičega viška.",
-   "image": "images/melem-guzilica.png"
-  },
-  {
-   "id": "melem-pepermint-100g",
-   "name": "Melem pepermint",
-   "price": 25,
-   "size": "100 g",
-   "desc": "Velika limenka melema s pepermintom, svjež i hladan osjećaj.",
-   "details": "Macerat kamilice, shea, kokosov maslac i pčelinji vosak, s eteričnim uljem pepermint. Za stopala i noge na kraju dana. Ne na lice, ne djeci mlađoj od 6 godina.",
-   "image": "images/melem-pepermint.png"
+   "desc": "Melem za cijelo tijelo, bez ikakvih mirisa i eteričnih ulja.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak. Od pete do guze. Bez boje, bez mirisa, bez eteričnih ulja.",
+   "image": "images/guzilica-40g.png"
   }
  ]
 }
