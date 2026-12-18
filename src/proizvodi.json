@@ -85,12 +85,12 @@
   },
   {
    "id": "balm-regular-55g",
-   "name": "Balzam",
+   "name": "Balzam vanilija, umućeni",
    "price": 15,
-   "size": "55 g",
-   "desc": "Bogata njega za suhu i oštećenu kožu cijelog tijela.",
-   "details": "Veće pakovanje balzama za svakodnevnu njegu kože kojoj je potrebna dodatna zaštita, mekoća i obnova.",
-   "image": "images/balsam55g.png"
+   "size": "65 g",
+   "desc": "Melem od kamilice, umućen kao krem, s mirisom vanilije.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak, umućeni kad se ohlade. Mekan je, lako se razmazuje i miriše na vaniliju.",
+   "image": "images/balzam-vanilija.png"
   }
  ],
  "refillBaths": [
@@ -463,6 +463,44 @@
    "desc": "Praktičan dodatak za ritual njege i pilinga.",
    "details": "Ručno izrađen washcloth za nježnu masažu i primjenu pilinga.",
    "image": "images/washcloth-rucni-rad.jpg"
+  }
+ ],
+ "melems": [
+  {
+   "id": "melem-lavanda-12g",
+   "name": "Melem lavanda",
+   "price": 8,
+   "size": "12 g",
+   "desc": "Mali melem za torbu, s eteričnim uljem lavande.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pčelinji vosak, s lavandom. Za ruke, laktove i suha mjesta.",
+   "image": "images/melem-lavanda.png"
+  },
+  {
+   "id": "melem-narandza-16g",
+   "name": "Melem narandža",
+   "price": 10,
+   "size": "16 g",
+   "desc": "Mali melem s eteričnim uljem narandže.",
+   "details": "Isti melem od kamilice, shea, kokosa i pčelinjeg voska, s mirisom narandže.",
+   "image": "images/melem-narandza.png"
+  },
+  {
+   "id": "guzilica-40g",
+   "name": "Guz-i-lica",
+   "price": 12,
+   "size": "40 g",
+   "desc": "Melem za cijelo tijelo, bez mirisa.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak. Od pete do guze, bez boje, bez mirisa, bez ičega viška.",
+   "image": "images/melem-guzilica.png"
+  },
+  {
+   "id": "melem-pepermint-100g",
+   "name": "Melem pepermint",
+   "price": 25,
+   "size": "100 g",
+   "desc": "Velika limenka melema s pepermintom, svjež i hladan osjećaj.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pčelinji vosak, s eteričnim uljem pepermint. Za stopala i noge na kraju dana. Ne na lice, ne djeci mlađoj od 6 godina.",
+   "image": "images/melem-pepermint.png"
   }
  ]
 }

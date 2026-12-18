@@ -731,7 +731,7 @@ const LINES = [
   {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"},
   {key:"nura", name:"Nura", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"}
 ];
-const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
+const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
   njega:["Pilinzi","Balzami","Bathbombs","Macerati","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
@@ -742,7 +742,8 @@ const GROUPS = {
 const HERBS = ["neven","kamilica","menta","veren","kantarion","jorgovan","ružmarin","žalfija","lavanda","čuber","narandža","limun"];
 const SASTAV = {
   "Pilinzi":"Krupna morska so, Epsom so, šećer, mljevena riža, ulje kokosa, badema i ricinusa, macerat ljekovitog bilja, sušeno bilje i eterična ulja varijante.",
-  "Balzami":"Pčelinji vosak, kokosovo ulje, shea butter, bademovo ulje, ricinusovo ulje, ulje koštica grožđa i macerat ljekovitog bilja.",
+  "Balzami":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak; umućeni balzam još i eterično ulje vanilije.",
+  "Melemi i losioni":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak. Lavanda, narandža ili pepermint po izboru, a Guz-i-lica bez ikakvog mirisa.",
   "Bathbombs":"Soda bikarbona i limunska kiselina (2 : 1), morska so, Epsom so, mlijeko u prahu, čaj od bilja, kokosovo ulje, macerat kamilice i eterično ulje varijante.",
   "Za djecu":"Soda bikarbona i limunska kiselina (2 : 1), morska so, mlijeko u prahu, kokosovo ulje i macerat kamilice. Bez boja.",
   "Kuglice za stopala":"Krupna morska so, soda bikarbona i limunska kiselina (2 : 0,5), Epsom so, mlijeko u prahu, čaj od bilja (do 10 g na 100 g) i eterično ulje varijante.",
@@ -773,7 +774,6 @@ const EXTRA = [
   {id:"x-macerat", line:"njega", group:"Macerati", kind:"ask", art:"bottle", name:"Macerat po izboru", variants:HERBS.map(h => h[0].toUpperCase() + h.slice(1)), desc:"Jedna biljka u maslinovom ulju. Izaberi biljku, pa se javi za količinu."},
   {id:"x-jorgovan", line:"njega", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
   {id:"x-parfem", line:"njega", group:"Čvrsti parfemi", kind:"ask", art:"jar", name:"Čvrsti parfem", variants:["Ružmarin","Citrus","Sandalovina","Pačuli","Jasmin","Vanila","Pepermint"], desc:"Vosak i ulja koji dugo mirišu. Nanesi prstom na zapešća, vrat ili bradu; pepermint je lijep za laganu masažu sljepoočnica, dalje od očiju."},
-  {id:"x-melem", line:"njega", group:"Melemi i losioni", kind:"soon", art:"jar", name:"Melem", desc:"Gusti melem od macerata ljekovitog bilja i voska."},
   {id:"x-losion", line:"njega", group:"Melemi i losioni", kind:"soon", art:"bottle", name:"Losion za tijelo", desc:"Losion od macerata i kokosovog ulja."},
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
   {id:"x-ulje-sunce", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za sunčanje", desc:"Biljno ulje za ljetnu kožu. Ne sadrži zaštitni faktor."},
