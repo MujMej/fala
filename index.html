@@ -137,7 +137,7 @@ a.add{text-decoration:none;display:inline-block}
 .order-steps{grid-column:1/-1}.order-steps ol{margin:.4em 0 .8em;padding-left:1.3em;display:grid;gap:6px}.order-steps li{line-height:1.5}
 .pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);padding:10px 14px;margin:10px 0;font-size:.9rem}
 .hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
-.btn.line{background:transparent;color:var(--ink);margin-top:8px}
+.btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink);justify-content:center}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -728,7 +728,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sum total"><span>Ukupno</span><span id="s-total">0 KM</span></div>
     <p class="err" id="err" hidden></p>
     <a class="btn" id="send" href="#" target="_blank" rel="noopener">Pošalji narudžbu na WhatsApp</a>
-    <button class="btn line" id="slika" type="button">Slika narudžbe</button>
+    <button class="btn outline" id="slika" type="button">Slika narudžbe</button>
     <p class="note">Prvo dugme otvara WhatsApp s ispisanom narudžbom; narudžba je poslana kad pritisneš Pošalji. Drugo pravi lijepu sliku narudžbe s proizvodima i ukupnim iznosom: na telefonu je možeš odmah poslati u isti razgovor, a na računaru se sačuva.</p>
   </div>
 </aside>
@@ -1004,7 +1004,7 @@ function message(){
   const lines = cart.map(i => `• ${i.qty} × ${i.name}${i.variant ? " (" + i.variant + ")" : ""}${i.sizeLabel ? ", " + i.sizeLabel : ""} = ${i.price * i.qty} KM`);
   const gift = $("f-gift").selectedOptions[0].textContent;
   return ["Zdravo! Narudžba sa fala:", "*Narudžba " + orderNo() + "*", "", ...lines, "", "Proizvodi: " + t.items + " KM", "Pakovanje: " + gift, "Dostava: " + shipText(), "*Ukupno: " + t.total + " KM*", "",
-    "Ime: " + $("f-name").value, "Telefon: " + $("f-phone").value, "Grad: " + $("f-city").value, "Adresa: " + $("f-addr").value,
+    "Ime: " + $("f-name").value, "Telefon: " + $("f-phone").value, "Grad: " + $("f-city").value, $("f-addr").value ? "Adresa: " + $("f-addr").value : "",
     $("f-note").value ? "Napomena: " + $("f-note").value : ""].filter((l,i,a) => l !== "" || a[i-1] !== "").join("\n");
 }
 /* slika narudžbe: pregled za kupca, nije fiskalni račun */
