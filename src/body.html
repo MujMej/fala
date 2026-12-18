@@ -742,7 +742,7 @@ const LINES = [
   {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"},
   {key:"nura", name:"Nura", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"}
 ];
-const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
+const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
   njega:["Pilinzi","Balzami","Bathbombs","Macerati","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
@@ -760,7 +760,7 @@ const SASTAV = {
   "Kuglice za stopala":"Krupna morska so, soda bikarbona i limunska kiselina (2 : 0,5), Epsom so, mlijeko u prahu, čaj od bilja (do 10 g na 100 g) i eterično ulje varijante.",
   "Soli za stopala":"Krupna morska so, soda bikarbona i limunska kiselina (2 : 0,5), Epsom so, mlijeko u prahu, čaj od bilja (do 10 g na 100 g) i eterično ulje varijante.",
   "Macerati":"Osušena biljka i hladno cijeđeno ekstra djevičansko maslinovo ulje. Biljka 40 dana odležava u zatvorenoj staklenoj tegli, zaštićena od svjetla, uz povremeno protresanje, pa se procijedi i čuva u tamnoj boci.",
-  "Čvrsti parfemi":"Pčelinji vosak, kokosovo ulje, shea butter, macerat ljekovitog bilja i eterična ulja varijante."
+  "Čvrsti parfemi":"Macerat kamilice, shea butter, kokosov maslac, pravi pčelinji vosak i eterična ulja varijante."
 };
 const USE = {
   "Kuglice za stopala":"Jedna kuglica, jedna nožica. Preliti vrelom vodom i ostaviti 3 do 5 minuta da se bilje otvori, pa potopiti stopala kad voda dođe do temperature koja ti prija.",
@@ -770,6 +770,7 @@ const USE = {
   "Za djecu":"U svakoj patkici krije se figurica patkice koja svijetli u mraku. Figurica nije za djecu mlađu od 3 godine; kupanje uz nadzor odrasle osobe."
 };
 const NOTES = {
+  "Čvrsti parfemi":"Čvrsti parfemi i melemi s dodatkom eteričnih ulja, na istoj osnovi kao Guz-i-lica. Siva limenka je čvrsti parfem, narandžasta topli melem, zelena hladni. Dobre kombinacije za parfem: lavanda i vanila, narandža i pačuli, sandalovina i vanila, ružmarin i limun, jasmin i narandža, pepermint i lavanda, cedar i bergamot. Napiši u napomeni ako želiš svoju kombinaciju.",
   "Pletivo":"Šalove, priglavke, čarape, kape i rukavice plete moja mama, ručno i od vune. Svaki komad je jedan; boju i veličinu dogovaramo u poruci.",
   "Nura × Bossonoga":"Zajednički proizvodi Nure i Bossonoge, za ritual njege od glave do pete.",
   "Cekeri i šivene kese":"Cekeri s mojim motivima i platnene kese koje šijem po mjeri.",
@@ -784,7 +785,6 @@ const NOTES = {
 const EXTRA = [
   {id:"x-macerat", line:"njega", group:"Macerati", kind:"ask", art:"bottle", name:"Macerat po izboru", variants:HERBS.map(h => h[0].toUpperCase() + h.slice(1)), desc:"Jedna biljka u maslinovom ulju. Izaberi biljku, pa se javi za količinu."},
   {id:"x-jorgovan", line:"njega", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
-  {id:"x-parfem", line:"njega", group:"Čvrsti parfemi", kind:"ask", art:"jar", img:"images/cvrsti-parfem.webp", name:"Čvrsti parfem", variants:["Ružmarin","Citrus","Sandalovina","Pačuli","Jasmin","Vanila","Pepermint"], desc:"Vosak i ulja koji dugo mirišu. Nanesi prstom na zapešća, vrat ili bradu; pepermint je lijep za laganu masažu sljepoočnica, dalje od očiju."},
   {id:"x-losion", line:"njega", group:"Melemi i losioni", kind:"soon", art:"bottle", name:"Losion za tijelo", desc:"Losion od macerata i kokosovog ulja."},
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
   {id:"x-ulje-sunce", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za sunčanje", desc:"Biljno ulje za ljetnu kožu. Ne sadrži zaštitni faktor."},
@@ -1284,11 +1284,11 @@ $("konkursAsk").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Zd
 
 /* stanje imanja: ažurira se ovdje, najnovije gore */
 const STANJE = [
-  {s:"slijedi", t:"Pčele u bagremovoj šumi", w:"2027.", d:"Prve dvije košnice uz rub šume, kad bilje oko voćnjaka procvjeta."},
   {s:"slijedi", t:"Kuća u voćnjaku", w:"2027.", d:"Temelji, drvena konstrukcija, krov i zidovi; mali dom i radionica u kojoj ću živjeti i raditi."},
+  {s:"slijedi", t:"Pčele u bagremovoj šumi", w:"2027.", d:"Prve dvije košnice uz rub šume, kad bilje oko voćnjaka procvjeta."},
   {s:"slijedi", t:"Voda i bilje oko voćnjaka", w:"proljeće 2027.", d:"Cisterna i kap po kap, pa lavanda, žalfija, kamilica, neven i šafran oko stabala."},
   {s:"utoku", t:"Sadnja voćnjaka", w:"jesen 2026.", d:"Višnje i trešnje kao srce voćnjaka, uz hrskave jabuke i kruške, šljive i dva oraha na rubu."},
-  {s:"utoku", t:"Struja na imanju", w:"2026.", d:"Priključak je osnova za sve ostalo: vodu, sušenje bilja i kuću."},
+  {s:"gotovo", t:"Struja na imanju", w:"decembar 2026.", d:"Imanje ima struju. To je osnova za sve ostalo: vodu, sušenje bilja i kuću."},
   {s:"gotovo", t:"Jorgovani naručeni", w:"oktobar 2026.", d:"Za aleju na ulazu u imanje."},
   {s:"gotovo", t:"Mjesto za kuću obilježeno", w:"2026.", d:"Iskolčena pozicija kuće i iskopane prve rupe za temelje."},
   {s:"gotovo", t:"Imanje u Aleksićima", w:"2026.", d:"Skoro 9 dunuma (8.960 m²) u Aleksićima: zarastao, skoro stogodišnji voćnjak i bagremova šuma."}

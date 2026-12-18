@@ -560,12 +560,55 @@
   {
    "id": "guzilica-40g",
    "name": "Guz-i-lica",
-   "price": 12,
+   "price": 13,
    "size": "40 g",
    "desc": "Melem za cijelo tijelo, bez ikakvih mirisa i eteričnih ulja.",
    "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak. Od pete do guze. Bez boje, bez mirisa, bez eteričnih ulja.",
    "image": "images/guzilica-40g.png",
    "prio": 3
+  }
+ ],
+ "perfumes": [
+  {
+   "id": "parfem-sivi-12g",
+   "name": "Čvrsti parfem",
+   "price": 10,
+   "size": "oko 12 g",
+   "prio": 3,
+   "variants": [
+    "Lavanda i vanila",
+    "Narandža i pačuli",
+    "Sandalovina i vanila",
+    "Ružmarin i limun",
+    "Jasmin i narandža",
+    "Pepermint i lavanda",
+    "Cedar i bergamot",
+    "Samo lavanda",
+    "Samo vanila"
+   ],
+   "desc": "Siva limenka: melem s eteričnim uljima koji nosiš kao parfem. Prstom na zapešća, vrat ili bradu.",
+   "details": "Macerat kamilice, shea, kokosov maslac i pčelinji vosak, s mješavinom eteričnih ulja po izboru. Mali, stane u džep.",
+   "image": "images/cvrsti-parfem.png"
+  },
+  {
+   "id": "melem-topli-16g",
+   "name": "Topli melem: citrus i čili",
+   "price": 10,
+   "size": "oko 16 g",
+   "prio": 3,
+   "desc": "Narandžasta limenka: melem s narandžom i blagom toplinom čilija.",
+   "details": "Macerat kamilice i čilija, shea, kokosov maslac, pčelinji vosak i eterično ulje narandže. Grije. Ne na lice, sluznice i oštećenu kožu; poslije nanošenja operi ruke. Nije za djecu.",
+   "image": "images/melem-topli.png"
+  },
+  {
+   "id": "melem-hladni-100g",
+   "name": "Hladni melem: eukaliptus i pepermint",
+   "price": 25,
+   "size": "oko 100 g",
+   "prio": 3,
+   "desc": "Zelena limenka od 120 ml: melem koji blago hladi.",
+   "details": "Macerat kamilice, shea, kokosov maslac, pčelinji vosak i eterična ulja eukaliptusa i pepermint. Za noge i ramena na kraju dana. Ne na lice; nije za djecu mlađu od 6 godina.",
+   "image": "images/melem-hladni.png"
   }
  ]
 }
