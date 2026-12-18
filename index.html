@@ -1427,7 +1427,8 @@ function understand(q){
   const scents = pick(SCENTS), named = scents.slice();
   if (!scents.length && pick(WHO).includes("muskarac")) scents.push("pepermint", "pačuli", "ružmarin");
   needs.forEach(n => NEEDS[n][1].forEach(s => scents.includes(s) || scents.push(s)));
-  const bm = f.match(/(?:\bdo\b|ispod|budzet\w*|max\w*)\s*(\d{1,3})|(\d{1,3})\s*(?:km\b|maraka|marke)/);
+  const bms = [...f.matchAll(/(?:\bdo\b|ispod|budzet\w*|max\w*)\s*(\d{1,3})|(\d{1,3})\s*(?:km\b|maraka|marke)/g)];
+  const bm = bms[bms.length - 1];   // vrijedi zadnji upisani budžet
   const budget = bm ? +(bm[1] || bm[2]) : 0;
   return {f, types, scents, named, who: pick(WHO), gift: OCC.test(f), needs, budget,
           words: f.split(/[^a-z0-9]+/).filter(w => w.length > 3)};
@@ -1463,11 +1464,25 @@ function ideas(u, ranked){
   const scentName = u.scents[0];
   const firstVariant = (p, v) => v || (p.variants ? p.variants[0] : "");
   const make = (title, picks, note) => {
-    const items = picks.filter(Boolean).map(r => ({p: r.p, v: firstVariant(r.p, r.v)}));
-    const sum = () => items.reduce((s, i) => s + (i.p.kind === "buy" ? priceOf(i.p) : 0), 0);
+    const items = picks.filter(Boolean).map(r => ({p: r.p, v: firstVariant(r.p, r.v), size: r.p.sizeOptions ? r.p.sizeOptions[0].label : ""}));
+    const sum = () => items.reduce((s, i) => s + itemPrice(i), 0);
     while (u.budget && items.length > 2 && sum() > u.budget) items.pop();
     if (items.length < 2 || (u.budget && sum() > u.budget)) return;
-    sets.push({title, note, items, total: items.reduce((s, i) => s + (i.p.kind === "buy" ? priceOf(i.p) : 0), 0)});
+    if (u.budget && !/^Mali/.test(title)) {
+      // veći budžet: veća pakovanja, ravnomjerno po stavkama
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const it of items) {
+          const next = upgrades(it).find(c => c.price > itemPrice(it) && sum() - itemPrice(it) + c.price <= u.budget);
+          if (next) { Object.assign(it, {p: next.p, v: next.v, size: next.size}); changed = true; }
+        }
+      }
+      // ostane li mjesta, dodaj ono što ide uz prvi proizvod
+      const t = [...typeOf(items[0].p)][0], pp = PAIR[t] && products.find(x => x.id === PAIR[t] && x.kind === "buy");
+      if (pp && !items.some(i => i.p.id === pp.id || i.p.group === pp.group) && sum() + priceOf(pp) <= u.budget)
+        items.push({p: pp, v: pp.variants ? pp.variants[0] : "", size: pp.sizeOptions ? pp.sizeOptions[0].label : ""});
+    }
+    sets.push({title, note, items, total: sum()});
   };
   const pool = scoreAll({...u, types: [], who: u.who, gift: true});
   const byType = t => ranked.find(r => r.p.kind === "buy" && typeOf(r.p).has(t)) || bestOf(pool, t) ||
@@ -1483,12 +1498,20 @@ function ideas(u, ranked){
   }
   const label = scentName ? scentName[0].toUpperCase() + scentName.slice(1) : "Fala";
   make(label + " ritual", [byType("piling"), byType("bathbomb"), byType("balzam")], scentName ? "Piling, kupka i balzam istog mirisa: cijeli ritual za jednu večer." : "Piling, kupka i balzam: cijeli ritual za jednu večer. Miris biraš na kartici.");
-  make("Mali poklon", [byType("bathbomb"), byType("balzam")], "Bathbomb i mini balzam, za pažnju bez povoda.");
+  make("Mali poklon", [byType("bathbomb"), byType("balzam")], "Bathbomb i balzam, za pažnju bez povoda.");
   make("Za umorne noge", [byType("stopala"), byType("piling")], "Bossonoga kupka i piling za meke pete.");
   return sets;
 }
+const itemPrice = i => i.p.kind !== "buy" ? 0 : i.p.sizeOptions ? (i.p.sizeOptions.find(o => o.label === i.size) || i.p.sizeOptions[0]).price : i.p.price;
+const SWAP = new Set(["Balzami","Bathbombs","Kuglice za stopala","Soli za stopala","Za djecu"]);
+function upgrades(it){
+  const same = products.filter(x => x.kind === "buy" && (x.id === it.p.id || (SWAP.has(it.p.group) && x.group === it.p.group &&
+    (it.v ? (x.variants || []).includes(it.v) : !x.variants))));
+  return same.flatMap(x => (x.sizeOptions || [{label: "", price: x.price}]).map(o => ({p: x, v: it.v && (x.variants || []).includes(it.v) ? it.v : (x.variants ? x.variants[0] : ""), size: o.label, price: o.price})))
+    .sort((a, b) => a.price - b.price);
+}
 function addSet(items){
-  items.filter(i => i.p.kind === "buy").forEach(i => addItem({id: i.p.id, variant: i.v || "", size: i.p.sizeOptions ? i.p.sizeOptions[0].label : ""}));
+  items.filter(i => i.p.kind === "buy").forEach(i => addItem({id: i.p.id, variant: i.v || "", size: i.size || (i.p.sizeOptions ? i.p.sizeOptions[0].label : "")}));
 }
 let lastSets = [], lastQ = "", lastPair = null;
 const PAIR = {piling:"acc-washcloth", balzam:"guzilica-40g", stopala:"refill-100g", bathbomb:"foot-single", parfem:"acc-mini-ceger", djeca:"kids-duckbomb-pack"};
@@ -1529,12 +1552,12 @@ function answer(q){
     helperOut.innerHTML = `<p class="say">Nisam našla ništa za „${esc(q)}”. Probaj drugim riječima (npr. piling, kupka, za stopala, poklon za mamu) ili me pitaj direktno: <a href="${ask("tražim " + q)}" target="_blank" rel="noopener">piši na WhatsApp</a>.</p>`;
     return;
   }
-  const setsHtml = lastSets.map((s, i) => `<div class="idea"><h4>${esc(s.title)}</h4><p class="note">${esc(s.note)}</p><ul>${s.items.map(it => `<li>${esc(it.p.name)}${it.v ? " · " + esc(it.v) : ""}${it.p.kind === "buy" ? " · " + priceOf(it.p) + " KM" : " · po dogovoru"}</li>`).join("")}</ul>
+  const setsHtml = lastSets.map((s, i) => `<div class="idea"><h4>${esc(s.title)}</h4><p class="note">${esc(s.note)}</p><ul>${s.items.map(it => `<li>${esc(it.p.name)}${it.size ? " · " + esc(it.size) : ""}${it.v ? " · " + esc(it.v) : ""}${it.p.kind === "buy" ? " · " + itemPrice(it) + " KM" : " · po dogovoru"}</li>`).join("")}</ul>
     <div class="row"><span class="tot">${s.total} KM</span><button class="btn" type="button" data-set="${i}">Dodaj set u korpu</button></div></div>`).join("");
   const giftish = u.gift || u.who.length;
   const more = [];
   if (giftish && !u.who.length) more.push("za ženu", "za muškarca", "za dijete");
-  if (giftish && !u.budget) more.push("do 20 KM", "do 40 KM", "do 60 KM");
+  if (giftish) more.push(...["do 20 KM", "do 40 KM", "do 60 KM", "do 100 KM"].filter(x => x !== "do " + u.budget + " KM"));
   if (giftish && !u.scents.length) more.push("lavanda", "citrus", "ruža");
   lastQ = q;
   const moreHtml = more.length ? `<p class="say ask2">Da ti preciznije predložim:</p><div class="hchips follow">${more.map(m => `<button type="button" data-more="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : "";
@@ -1553,7 +1576,7 @@ function answer(q){
 }
 helperOut.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) openHelper(false);
-  const mo = e.target.closest("[data-more]"); if (mo) { answer(lastQ + ", " + mo.dataset.more); return; }
+  const mo = e.target.closest("[data-more]"); if (mo) { const m = mo.dataset.more; answer((/KM$/.test(m) ? lastQ.replace(/,?\s*do \d+ KM/gi, "") : lastQ) + ", " + m); return; }
   const pb = e.target.closest("[data-pair]");
   if (pb && lastPair) { addItem({id: lastPair.id, variant: lastPair.variants ? lastPair.variants[0] : "", size: lastPair.sizeOptions ? lastPair.sizeOptions[0].label : ""}); pb.textContent = "Dodano u korpu"; return; }
   const b = e.target.closest("[data-set]"); if (!b) return;
