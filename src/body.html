@@ -130,6 +130,7 @@ a.add{text-decoration:none;display:inline-block}
 .order-steps{grid-column:1/-1}.order-steps ol{margin:.4em 0 .8em;padding-left:1.3em;display:grid;gap:6px}.order-steps li{line-height:1.5}
 .pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);padding:10px 14px;margin:10px 0;font-size:.9rem}
 .hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
+.btn.line{background:transparent;color:var(--ink);margin-top:8px}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -717,7 +718,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sum total"><span>Ukupno</span><span id="s-total">0 KM</span></div>
     <p class="err" id="err" hidden></p>
     <a class="btn" id="send" href="#" target="_blank" rel="noopener">Pošalji narudžbu na WhatsApp</a>
-    <p class="note">Otvara WhatsApp s ispisanom porukom; narudžba je poslana kad pritisneš Pošalji u WhatsAppu.</p>
+    <button class="btn line" id="slika" type="button">Slika narudžbe</button>
+    <p class="note">Prvo dugme otvara WhatsApp s ispisanom narudžbom; narudžba je poslana kad pritisneš Pošalji. Drugo pravi lijepu sliku narudžbe s proizvodima i ukupnim iznosom: na telefonu je možeš odmah poslati u isti razgovor, a na računaru se sačuva.</p>
   </div>
 </aside>
 
@@ -985,14 +987,52 @@ function renderCart(){
   $("s-total").textContent = t.total + " KM";
   $("send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message());
 }
+const orderNo = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return "F-" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()); };
+const shipText = () => $("f-ship").value === "post" ? "Pošta BiH, " + ($("f-pay").value === "bank" ? "uplata na račun" : "pouzećem") : "Banja Luka, preuzimanje";
 function message(){
   const t = totals();
   const lines = cart.map(i => `• ${i.qty} × ${i.name}${i.variant ? " (" + i.variant + ")" : ""}${i.sizeLabel ? ", " + i.sizeLabel : ""} = ${i.price * i.qty} KM`);
-  const ship = $("f-ship").value === "post" ? "Pošta BiH, " + ($("f-pay").value === "bank" ? "uplata na račun" : "pouzećem") : "Banja Luka, preuzimanje";
   const gift = $("f-gift").selectedOptions[0].textContent;
-  return ["Zdravo! Narudžba sa fala:", ...lines, "", "Pakovanje: " + gift, "Dostava: " + ship, "Ukupno: " + t.total + " KM", "",
+  return ["Zdravo! Narudžba sa fala:", "*Narudžba " + orderNo() + "*", "", ...lines, "", "Proizvodi: " + t.items + " KM", "Pakovanje: " + gift, "Dostava: " + shipText(), "*Ukupno: " + t.total + " KM*", "",
     "Ime: " + $("f-name").value, "Telefon: " + $("f-phone").value, "Grad: " + $("f-city").value, "Adresa: " + $("f-addr").value,
     $("f-note").value ? "Napomena: " + $("f-note").value : ""].filter((l,i,a) => l !== "" || a[i-1] !== "").join("\n");
+}
+/* slika narudžbe: pregled za kupca, nije fiskalni račun */
+function receipt(noImg){
+  const W = 1080, row = 132, t = totals(), n = cart.length;
+  const H = 430 + n * row + 230 + ($("f-note").value ? 60 : 0);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), cs = getComputedStyle(document.documentElement);
+  const disp = cs.getPropertyValue("--display") || "Georgia,serif", body = cs.getPropertyValue("--body") || "sans-serif";
+  const ink = "#2e2a38", muted = "#6a6476", lav = "#7a62b8", line = "#ece2ea";
+  x.fillStyle = "#fbf7f1"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#f0e8f8"; x.fillRect(0, 0, W, 250);
+  x.fillStyle = ink; x.font = "600 96px " + disp; x.fillText("fala", 70, 140);
+  x.font = "400 30px " + body; x.fillStyle = muted; x.fillText("Pregled narudžbe · " + orderNo(), 70, 200);
+  x.textAlign = "right"; { const d = new Date(); x.fillText(d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() + ".", W - 70, 200); } x.textAlign = "left";
+  const imgs = [...document.querySelectorAll("#items .item img")];
+  let y = 300;
+  cart.forEach((i, k) => {
+    const im = imgs[k];
+    x.fillStyle = "#fffdf9"; x.fillRect(70, y, 104, 104);
+    if (!noImg && im && im.complete && im.naturalWidth) { const sz = Math.min(im.naturalWidth, im.naturalHeight); try { x.drawImage(im, (im.naturalWidth - sz) / 2, (im.naturalHeight - sz) / 2, sz, sz, 70, y, 104, 104); } catch (e) {} }
+    x.fillStyle = ink; x.font = "500 34px " + body; x.fillText(i.qty + " × " + i.name.slice(0, 34), 200, y + 42);
+    x.fillStyle = muted; x.font = "400 26px " + body; x.fillText([i.variant, i.sizeLabel].filter(Boolean).join(" · ").slice(0, 46), 200, y + 84);
+    x.textAlign = "right"; x.fillStyle = ink; x.font = "500 34px " + body; x.fillText(i.price * i.qty + " KM", W - 70, y + 42); x.textAlign = "left";
+    y += row; x.fillStyle = line; x.fillRect(70, y - 14, W - 140, 2);
+  });
+  const sum = (a, b, f) => { x.font = f; x.fillStyle = ink; x.fillText(a, 70, y); x.textAlign = "right"; x.fillText(b, W - 70, y); x.textAlign = "left"; y += 52; };
+  y += 30;
+  sum("Proizvodi", t.items + " KM", "400 30px " + body);
+  sum("Pakovanje i dostava", (t.gift + t.ship) + " KM", "400 30px " + body);
+  x.fillStyle = lav; x.fillRect(70, y - 30, W - 140, 3); y += 34;
+  sum("Ukupno", t.total + " KM", "600 52px " + disp);
+  x.font = "400 26px " + body; x.fillStyle = muted;
+  x.fillText((($("f-name").value || "") + " · " + shipText()).slice(0, 70), 70, y + 10); y += 50;
+  if ($("f-note").value) { x.fillText(("Napomena: " + $("f-note").value).slice(0, 70), 70, y + 10); y += 70; }
+  x.fillText("Ovo je pregled narudžbe, nije fiskalni račun.", 70, H - 60);
+  x.textAlign = "right"; x.fillStyle = "#a3213f"; x.font = "italic 400 34px " + disp; x.fillText("with love, mujmej", W - 70, H - 60);
+  return c;
 }
 $("items").addEventListener("click", e => {
   const b = e.target.closest("[data-q]"); if (!b) return;
@@ -1001,10 +1041,21 @@ $("items").addEventListener("click", e => {
   save(); renderCart();
 });
 $("order").addEventListener("input", renderCart);
+const missing = () => !cart.length ? "Korpa je prazna." : !$("f-name").value.trim() ? "Upiši ime i prezime." : !$("f-phone").value.trim() ? "Upiši broj telefona da te mogu kontaktirati." : ($("f-ship").value === "post" && !$("f-addr").value.trim()) ? "Za slanje poštom upiši adresu." : "";
 $("send").addEventListener("click", e => {
-  const miss = !cart.length ? "Korpa je prazna." : !$("f-name").value.trim() ? "Upiši ime i prezime." : !$("f-phone").value.trim() ? "Upiši broj telefona da te mogu kontaktirati." : ($("f-ship").value === "post" && !$("f-addr").value.trim()) ? "Za slanje poštom upiši adresu." : "";
+  const miss = missing();
   $("err").hidden = !miss; $("err").textContent = miss;
   if (miss) e.preventDefault();
+});
+$("slika").addEventListener("click", async () => {
+  const miss = missing(); $("err").hidden = !miss; $("err").textContent = miss; if (miss) return;
+  let blob; try { blob = await new Promise(r => receipt().toBlob(r, "image/png")); } catch (e) { blob = await new Promise(r => receipt(true).toBlob(r, "image/png")); }
+  const file = new File([blob], "fala-narudzba.png", {type: "image/png"});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text: message()}); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fala-narudzba.png";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });
 function openCart(o){ $("drawer").hidden = !o; $("scrim").hidden = !o; }
 $("openCart").onclick = () => openCart(true);

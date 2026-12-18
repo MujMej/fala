@@ -124,6 +124,9 @@ with sync_playwright() as p:
     m = msg_of(pg)
     check("WhatsApp poruka ima proizvod, količinu i ukupno",
           "2 × Piling: pačuli i žalfija, 350 g = 50 KM" in m and "Ukupno: 63 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
+    check("Poruka ima broj narudžbe i zbir proizvoda", "*Narudžba F-" in m and "Proizvodi: 50 KM" in m, m[:80])
+    with pg.expect_download() as dl: pg.click("#slika")
+    check("Dugme 'Slika narudžbe' pravi sliku", dl.value.suggested_filename == "fala-narudzba.png")
     check("Poruka ide na WhatsApp broj iz podešavanja", pg.get_attribute("#send", "href").startswith("https://wa.me/387"))
 
     # 7. količina na nulu briše stavku
