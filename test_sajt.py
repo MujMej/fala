@@ -109,8 +109,9 @@ with sync_playwright() as p:
     check("Pošta pouzećem dodaje 10 KM", pg.inner_text("#s-total") == "60 KM", pg.inner_text("#s-total"))
     pg.select_option("#f-pay", "bank")
     check("Pošta uz uplatu dodaje 8 KM", pg.inner_text("#s-total") == "58 KM", pg.inner_text("#s-total"))
+    check("Od 30 KM piše da je pakovanje gratis", "na meni" in pg.inner_text("#giftNote"), pg.inner_text("#giftNote"))
     pg.select_option("#f-gift", "5")
-    check("Poklon pakovanje s karticom dodaje 5 KM", pg.inner_text("#s-total") == "63 KM", pg.inner_text("#s-total"))
+    check("Od 30 KM kartica dodaje samo 3 KM, pakovanje gratis", pg.inner_text("#s-total") == "61 KM", pg.inner_text("#s-total"))
 
     # 6. provjera forme
     pg.click("#send", modifiers=[]) if False else None
@@ -123,7 +124,7 @@ with sync_playwright() as p:
     pg.fill("#f-addr", "Ulica 1"); pg.fill("#f-city", "Banja Luka"); pg.fill("#f-note", "Za mamu")
     m = msg_of(pg)
     check("WhatsApp poruka ima proizvod, količinu i ukupno",
-          "2 × Piling: pačuli i žalfija, 350 g = 50 KM" in m and "Ukupno: 63 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
+          "2 × Piling: pačuli i žalfija, 350 g = 50 KM" in m and "Ukupno: 61 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
     check("Poruka ide na WhatsApp broj iz podešavanja", pg.get_attribute("#send", "href").startswith("https://wa.me/387"))
 
     # 7. količina na nulu briše stavku

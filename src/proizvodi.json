@@ -511,6 +511,15 @@
    "image": "images/ceker-baba.jpg"
   },
   {
+   "id": "acc-mini-ceger",
+   "name": "Mali ceger s printom",
+   "price": 14,
+   "size": "oko 20 × 22 cm",
+   "desc": "Mali platneni ceger s mojim crtežom. Stane balzam, ključevi, novčanik i dobra volja.",
+   "details": "Platno s crvenim ručkama, oko 20 × 22 cm. Print je moj crtež, prenesen na platno peglom. Prati se ručno, naopako, i ne pegla se preko printa.",
+   "image": "images/ceger-mali.png"
+  },
+  {
    "id": "acc-washcloth",
    "name": "Washcloth",
    "price": 5,
