@@ -135,6 +135,8 @@ a.add{text-decoration:none;display:inline-block}
 .steps3 b{font-weight:500} .steps3 span{font-size:.86rem;color:var(--muted)}
 @media (max-width:760px){.steps3{grid-template-columns:1fr;gap:16px}}
 .order-steps{grid-column:1/-1}.order-steps ol{margin:.4em 0 .8em;padding-left:1.3em;display:grid;gap:6px}.order-steps li{line-height:1.5}
+.pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);padding:10px 14px;margin:10px 0;font-size:.9rem}
+.hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -1425,7 +1427,9 @@ function understand(q){
   const scents = pick(SCENTS), named = scents.slice();
   if (!scents.length && pick(WHO).includes("muskarac")) scents.push("pepermint", "pačuli", "ružmarin");
   needs.forEach(n => NEEDS[n][1].forEach(s => scents.includes(s) || scents.push(s)));
-  return {f, types, scents, named, who: pick(WHO), gift: OCC.test(f), needs,
+  const bm = f.match(/(?:\bdo\b|ispod|budzet\w*|max\w*)\s*(\d{1,3})|(\d{1,3})\s*(?:km\b|maraka|marke)/);
+  const budget = bm ? +(bm[1] || bm[2]) : 0;
+  return {f, types, scents, named, who: pick(WHO), gift: OCC.test(f), needs, budget,
           words: f.split(/[^a-z0-9]+/).filter(w => w.length > 3)};
 }
 function scoreAll(u){
@@ -1460,7 +1464,9 @@ function ideas(u, ranked){
   const firstVariant = (p, v) => v || (p.variants ? p.variants[0] : "");
   const make = (title, picks, note) => {
     const items = picks.filter(Boolean).map(r => ({p: r.p, v: firstVariant(r.p, r.v)}));
-    if (items.length < 2) return;
+    const sum = () => items.reduce((s, i) => s + (i.p.kind === "buy" ? priceOf(i.p) : 0), 0);
+    while (u.budget && items.length > 2 && sum() > u.budget) items.pop();
+    if (items.length < 2 || (u.budget && sum() > u.budget)) return;
     sets.push({title, note, items, total: items.reduce((s, i) => s + (i.p.kind === "buy" ? priceOf(i.p) : 0), 0)});
   };
   const pool = scoreAll({...u, types: [], who: u.who, gift: true});
@@ -1476,7 +1482,7 @@ function ideas(u, ranked){
     return sets;
   }
   const label = scentName ? scentName[0].toUpperCase() + scentName.slice(1) : "Fala";
-  make(label + " ritual", [byType("piling"), byType("bathbomb"), byType("balzam")], "Piling, kupka i balzam istog mirisa: cijeli ritual za jednu večer.");
+  make(label + " ritual", [byType("piling"), byType("bathbomb"), byType("balzam")], scentName ? "Piling, kupka i balzam istog mirisa: cijeli ritual za jednu večer." : "Piling, kupka i balzam: cijeli ritual za jednu večer. Miris biraš na kartici.");
   make("Mali poklon", [byType("bathbomb"), byType("balzam")], "Bathbomb i mini balzam, za pažnju bez povoda.");
   make("Za umorne noge", [byType("stopala"), byType("piling")], "Bossonoga kupka i piling za meke pete.");
   return sets;
@@ -1484,7 +1490,8 @@ function ideas(u, ranked){
 function addSet(items){
   items.filter(i => i.p.kind === "buy").forEach(i => addItem({id: i.p.id, variant: i.v || "", size: i.p.sizeOptions ? i.p.sizeOptions[0].label : ""}));
 }
-let lastSets = [];
+let lastSets = [], lastQ = "", lastPair = null;
+const PAIR = {piling:"acc-washcloth", balzam:"guzilica-40g", stopala:"refill-100g", bathbomb:"foot-single", parfem:"acc-mini-ceger", djeca:"kids-duckbomb-pack"};
 function answer(q){
   q = q.trim().slice(0, 120);
   $("helperQ").value = q;
@@ -1512,9 +1519,9 @@ function answer(q){
   if (plantHit) say.push(`O biljci ${esc(plantHit.n.toLowerCase())} sve piše u Bilju: <a href="#biljka-${plantHit.k}" data-close>sadnja, uzgoj, berba i prerada</a>.`);
   if (u.types.includes("pletivo")) say.push(`Pletivo plete moja mama; sve je na stranici <a href="#nura" data-close>Nura</a>.`);
   if (u.types.includes("slika")) say.push(`Originalne slike su u galeriji na <a href="https://mujmej.art" target="_blank" rel="noopener">mujmej.art</a>. Ovdje možeš naručiti sliku po želji ili ručno slikanu čestitku.`);
-  const ranked = scoreAll(u);
+  const ranked = scoreAll(u).filter(r => !u.budget || r.p.kind !== "buy" || priceOf(r.p) <= u.budget);
   lastSets = ideas(u, ranked);
-  if (lastSets.length) say.push(u.gift ? "Evo nekoliko ideja za poklon. Svaki set mogu spakovati u poklon pakovanje s ručno rađenom karticom." : "Evo šta bih predložila:");
+  if (lastSets.length) say.push(u.gift ? "Evo nekoliko ideja za poklon" + (u.budget ? " do " + u.budget + " KM" : "") + ". Najčešće se uzima ritual set: piling, kupka i balzam. Svaki set mogu spakovati kao poklon s ručno rađenom karticom (+5 KM)." : "Evo šta bih predložila" + (u.budget ? " do " + u.budget + " KM" : "") + ":");
   else if (ranked.length) say.push(u.named.length ? `Evo šta imam s mirisom: ${u.named.join(", ")}.` : u.needs.includes("opustanje") ? "Za opuštanje biram lavandu, kamilicu i vanilu:" : "Evo šta sam našla:");
   const top = ranked.slice(0, 6);
   if (!top.length && !lastSets.length && say.length) { helperOut.innerHTML = `<p class="say">${say.join(" ")}</p>`; return; }
@@ -1524,7 +1531,20 @@ function answer(q){
   }
   const setsHtml = lastSets.map((s, i) => `<div class="idea"><h4>${esc(s.title)}</h4><p class="note">${esc(s.note)}</p><ul>${s.items.map(it => `<li>${esc(it.p.name)}${it.v ? " · " + esc(it.v) : ""}${it.p.kind === "buy" ? " · " + priceOf(it.p) + " KM" : " · po dogovoru"}</li>`).join("")}</ul>
     <div class="row"><span class="tot">${s.total} KM</span><button class="btn" type="button" data-set="${i}">Dodaj set u korpu</button></div></div>`).join("");
-  helperOut.innerHTML = `<p class="say">${say.join(" ")}</p>${setsHtml ? `<div class="ideas">${setsHtml}</div>` : ""}<div class="grid hgrid">${top.map(r => card(r.p)).join("")}</div>`;
+  const giftish = u.gift || u.who.length;
+  const more = [];
+  if (giftish && !u.who.length) more.push("za ženu", "za muškarca", "za dijete");
+  if (giftish && !u.budget) more.push("do 20 KM", "do 40 KM", "do 60 KM");
+  if (giftish && !u.scents.length) more.push("lavanda", "citrus", "ruža");
+  lastQ = q;
+  const moreHtml = more.length ? `<p class="say ask2">Da ti preciznije predložim:</p><div class="hchips follow">${more.map(m => `<button type="button" data-more="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : "";
+  const first = top.find(r => r.p.kind === "buy");
+  const shown = new Set([...top.map(r => r.p.id), ...lastSets.flatMap(st => st.items.map(i => i.p.id))]);
+  let pair = null;
+  if (first) for (const t of typeOf(first.p)) { const id = PAIR[t]; const pp = id && products.find(x => x.id === id && x.kind === "buy"); if (pp && !shown.has(pp.id) && (!u.budget || priceOf(pp) <= u.budget)) { pair = pp; break; } }
+  lastPair = pair;
+  const pairHtml = pair ? `<div class="pair"><span>Uz ${esc(first.p.name.toLowerCase())} dobro ide <b>${esc(pair.name)}</b> · ${priceOf(pair)} KM</span><button class="btn" type="button" data-pair>Dodaj u korpu</button></div>` : "";
+  helperOut.innerHTML = `<p class="say">${say.join(" ")}</p>${moreHtml}${setsHtml ? `<div class="ideas">${setsHtml}</div>` : ""}${pairHtml}<div class="grid hgrid">${top.map(r => card(r.p)).join("")}</div>`;
   top.forEach(r => {
     if (!r.v) return;
     const c = helperOut.querySelector(`.card[data-id="${CSS.escape(r.p.id)}"] [data-variant]`);
@@ -1533,6 +1553,9 @@ function answer(q){
 }
 helperOut.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) openHelper(false);
+  const mo = e.target.closest("[data-more]"); if (mo) { answer(lastQ + ", " + mo.dataset.more); return; }
+  const pb = e.target.closest("[data-pair]");
+  if (pb && lastPair) { addItem({id: lastPair.id, variant: lastPair.variants ? lastPair.variants[0] : "", size: lastPair.sizeOptions ? lastPair.sizeOptions[0].label : ""}); pb.textContent = "Dodano u korpu"; return; }
   const b = e.target.closest("[data-set]"); if (!b) return;
   addSet(lastSets[+b.dataset.set].items);
   b.textContent = "Dodano u korpu"; setTimeout(() => { b.textContent = "Dodaj set u korpu"; }, 1600);

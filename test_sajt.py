@@ -158,6 +158,13 @@ with sync_playwright() as p:
     check("Pomoćnica za 'poklon, žena, ruža' predlaže Ruža set", pg.is_visible("#helper") and "Ruža ritual" in sets, str(sets))
     v = pg.eval_on_selector_all('#helperOut .card[data-id="bb-bathbomb-50g"] [data-variant]', "e => e.map(x => x.value)")
     check("Pomoćnica bira miris ruže na bathbombu", v == ["Ruža + Hibiskus + Šipak"], str(v))
+    pg.fill("#helperQ", "poklon za novu godinu"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
+    check("Pomoćnica pita za koga je i budžet", pg.locator('#helperOut [data-more="za ženu"]').count() == 1 and pg.locator('#helperOut [data-more="do 40 KM"]').count() == 1)
+    pg.locator('#helperOut [data-more="do 20 KM"]').click(); pg.wait_for_timeout(150)
+    tots = pg.eval_on_selector_all("#helperOut .idea .tot", "e => e.map(x => parseInt(x.textContent))")
+    check("Setovi poštuju budžet od 20 KM", len(tots) > 0 and max(tots) <= 20, str(tots))
+    pg.fill("#helperQ", "piling"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
+    check("Uz piling nudi washcloth", "Washcloth" in (pg.inner_text("#helperOut .pair") if pg.locator("#helperOut .pair").count() else ""))
     pg.fill("#helperQ", "slike"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
     check("Pomoćnica za slike vodi na mujmej.art", pg.locator('#helperOut .say a[href="https://mujmej.art"]').count() == 1)
     def say(q):
