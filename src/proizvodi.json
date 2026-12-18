@@ -34,7 +34,8 @@
     "Lipa + Jasmin": "images/bathbomb-lipa-jasmin.png",
     "Ruža + Hibiskus + Šipak": "images/bathbomb-ruza-hibiskus-sipak.png",
     "Limun + Zeleni čaj": "images/bathbomb-limun-zeleni-caj.png"
-   }
+   },
+   "prio": 3
   },
   {
    "id": "bb-krofna-100g",
@@ -70,7 +71,8 @@
     "Lipa + Jasmin": "images/krofna-lipa-jasmin.png",
     "Ruža + Hibiskus + Šipak": "images/krofna-hibiskus-ruza-sibak.png",
     "Limun + Zeleni čaj": "images/krofna-limun-zeleni-caj.png"
-   }
+   },
+   "prio": 3
   }
  ],
  "balms": [
@@ -81,7 +83,8 @@
    "size": "5 g",
    "desc": "Prirodni balzam za suhu i osjetljivu kožu.",
    "details": "Mali praktični balzam za njegu usana, ruku, suhih dijelova laktova, peta i drugih osjetljivih zona kože.",
-   "image": "images/balsam5g.png"
+   "image": "images/balsam5g.png",
+   "prio": 3
   },
   {
    "id": "balm-regular-55g",
@@ -104,7 +107,8 @@
      "label": "500 g",
      "price": 75
     }
-   ]
+   ],
+   "prio": 3
   }
  ],
  "refillBaths": [
@@ -131,7 +135,8 @@
     "Hibiskus + Ruža + Jasmin": "images/refill-hibiskus-ruza-jasmin.png",
     "Kamilica + Neven + Kantarion": "images/refill-kamilica-neven-kantarion.png",
     "Vanila + Kokos": "images/refill-vanila-kokos.png"
-   }
+   },
+   "prio": 3
   },
   {
    "id": "refill-200g",
@@ -156,7 +161,8 @@
     "Hibiskus + Ruža + Jasmin": "images/refill-hibiskus-ruza-jasmin.png",
     "Kamilica + Neven + Kantarion": "images/refill-kamilica-neven-kantarion.png",
     "Vanila + Kokos": "images/refill-vanila-kokos.png"
-   }
+   },
+   "prio": 3
   },
   {
    "id": "refill-300g",
@@ -181,7 +187,8 @@
     "Hibiskus + Ruža + Jasmin": "images/refill-hibiskus-ruza-jasmin.png",
     "Kamilica + Neven + Kantarion": "images/refill-kamilica-neven-kantarion.png",
     "Vanila + Kokos": "images/refill-vanila-kokos.png"
-   }
+   },
+   "prio": 3
   }
  ],
  "scrubs": [
@@ -211,7 +218,8 @@
     "100 g": "images/piling-narandza-ruzmarinM.png",
     "350 g": "images/piling-narandza-ruzmarinL.png",
     "500 g": "images/piling-narandza-ruzmarinL.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-paculi-zalfija",
@@ -239,7 +247,8 @@
     "100 g": "images/piling-paculi-zalfijaM.png",
     "350 g": "images/piling-paculi-zalfijaM.png",
     "500 g": "images/piling-paculi-zalfijaM.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-hibiskus-ruza-jasmin",
@@ -267,7 +276,8 @@
     "100 g": "images/piling-hibiskus-ruza-jasminM.png",
     "350 g": "images/piling-hibiskus-ruža-jasminL.png",
     "500 g": "images/piling-hibiskus-ruža-jasminL.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-citrus",
@@ -295,7 +305,8 @@
     "100 g": "images/piling-citrusM.png",
     "350 g": "images/piling-citrus.png",
     "500 g": "images/piling-citrus.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-limun-djumbir-zelenicaj",
@@ -323,7 +334,8 @@
     "100 g": "images/piling-limun-djumbir-zelenicajM.png",
     "350 g": "images/piling-limun-djumbir-zelenicajL.png",
     "500 g": "images/piling-limun-djumbir-zelenicajL.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-pepermint",
@@ -351,7 +363,8 @@
     "100 g": "images/piling-pepermintM.png",
     "350 g": "images/piling-pepermintL.png",
     "500 g": "images/piling-pepermintL.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-vanila-kokos",
@@ -379,7 +392,8 @@
     "100 g": "images/piling-vanila-kokosM.png",
     "350 g": "images/piling-vanila-kokosL.png",
     "500 g": "images/piling-vanila-kokosL.png"
-   }
+   },
+   "prio": 2
   },
   {
    "id": "scrub-lavanda",
@@ -407,7 +421,8 @@
     "100 g": "images/piling-lavandaM.png",
     "350 g": "images/piling-lavandaL.png",
     "500 g": "images/piling-lavandaL.png"
-   }
+   },
+   "prio": 2
   }
  ],
  "footBaths": [
@@ -418,7 +433,8 @@
    "size": "1 kom",
    "desc": "Pojedinačna kupka za stopala za kućni ritual njege.",
    "details": "Šumeća kupka za stopala sa biljnim notama, namijenjena ritualu njege i osvježenja.",
-   "image": "images/Feetbathbombs.png"
+   "image": "images/Feetbathbombs.png",
+   "prio": 2
   },
   {
    "id": "foot-package-9",
@@ -427,7 +443,8 @@
    "size": "9 kom",
    "desc": "Paket 9 komada za poklon ili ličnu rutinu njege.",
    "details": "Paket od 9 kupki za stopala. Platite 8, dobijete 9.",
-   "image": "images/footbath-pack9.png"
+   "image": "images/footbath-pack9.png",
+   "prio": 2
   },
   {
    "id": "foot-package-16",
@@ -436,7 +453,8 @@
    "size": "16 kom",
    "desc": "Veći paket za redovnu njegu ili poklon set.",
    "details": "Paket od 16 kupki za stopala. Platite 15, dobijete 16.",
-   "image": "images/footbath-pack16.png"
+   "image": "images/footbath-pack16.png",
+   "prio": 2
   }
  ],
  "packages": [
@@ -448,7 +466,8 @@
    "desc": "Odaberite proizvode, pakovanje i karticu po želji.",
    "details": "Korisnik bira proizvode iz Bossonoga ponude, zatim opciju pakovanja: bez posebne ambalaže, samo poklon pakovanje (+2 KM) ili poklon pakovanje uz ručno rađenu karticu (+5 KM). Nakon toga unosi kome je poklon, povod i instrukcije za karticu, pa se cijeli paket dodaje u korpu kao jedna stavka.",
    "image": "images/bathbomb-main.png",
-   "custom": true
+   "custom": true,
+   "prio": 2
   }
  ],
  "kidsLine": [
@@ -458,7 +477,8 @@
    "price": 3,
    "desc": "Nježna kupka za djecu.",
    "details": "Nježna kupka za djecu na bazi macerata kamilice, bez boja. Pažljivo osmišljena za mali ritual kupanja i igru.",
-   "image": "images/kids-patkice-real.png"
+   "image": "images/kids-patkice-real.png",
+   "prio": 2
   },
   {
    "id": "kids-duckbomb-pack",
@@ -466,7 +486,8 @@
    "price": 12,
    "desc": "Četiri dječije kupke, za poklon ili za braću i sestre.",
    "details": "Paket sadrži 4 duckbomb kupke za djecu. Idealan kao poklon, za braću i sestre ili za više veselih kupanja.",
-   "image": "images/kids-patkice-paket.png"
+   "image": "images/kids-patkice-paket.png",
+   "prio": 2
   }
  ],
  "accessories": [
@@ -476,7 +497,8 @@
    "price": 20,
    "desc": "Ceger za svakodnevnu upotrebu i Bossonoga vibe.",
    "details": "Bossonoga ceker sa prepoznatljivim retro dizajnom.",
-   "image": "images/ceker-bossonoga.png"
+   "image": "images/ceker-bossonoga.png",
+   "prio": 2
   },
   {
    "id": "acc-tote-sacu",
@@ -484,7 +506,8 @@
    "price": 20,
    "desc": "Veseli ceker sa prirodnim motivima.",
    "details": "Ceker inspirisan prirodom, pčelama i domaćim motivima.",
-   "image": "images/ceker-sacu.jpg"
+   "image": "images/ceker-sacu.jpg",
+   "prio": 2
   },
   {
    "id": "acc-tote-odmori",
@@ -492,7 +515,8 @@
    "price": 20,
    "desc": "Minimalistički ceker sa Bossonoga porukom.",
    "details": "Ceker sa Bossonoga porukom mira, nježnosti i odmora.",
-   "image": "images/ceker-odmori.jpg"
+   "image": "images/ceker-odmori.jpg",
+   "prio": 2
   },
   {
    "id": "acc-tote-patkica",
@@ -500,7 +524,8 @@
    "price": 20,
    "desc": "Razigrani ceker za kids kolekciju.",
    "details": "Šareni ceker inspirisan Bossonoga kids linijom.",
-   "image": "images/ceker-patkica.jpg"
+   "image": "images/ceker-patkica.jpg",
+   "prio": 2
   },
   {
    "id": "acc-tote-baba",
@@ -508,7 +533,8 @@
    "price": 20,
    "desc": "Ceker sa domaćim i nostalgičnim karakterom.",
    "details": "Ceker inspirisan domaćim pričama, receptima i toplinom ručnog rada.",
-   "image": "images/ceker-baba.jpg"
+   "image": "images/ceker-baba.jpg",
+   "prio": 2
   },
   {
    "id": "acc-mini-ceger",
@@ -517,7 +543,8 @@
    "size": "prečnik 30 cm",
    "desc": "Mali platneni ceger s mojim crtežom. Stane balzam, ključevi, novčanik i dobra volja.",
    "details": "Platno s crvenim ručkama, prečnik 30 cm. Print je moj crtež, prenesen na platno peglom. Prati se ručno, naopako, i ne pegla se preko printa.",
-   "image": "images/ceger-mali.png"
+   "image": "images/ceger-mali.png",
+   "prio": 3
   },
   {
    "id": "acc-washcloth",
@@ -525,7 +552,8 @@
    "price": 5,
    "desc": "Praktičan dodatak za ritual njege i pilinga.",
    "details": "Ručno izrađen washcloth za nježnu masažu i primjenu pilinga.",
-   "image": "images/washcloth-rucni-rad.jpg"
+   "image": "images/washcloth-rucni-rad.jpg",
+   "prio": 1
   }
  ],
  "melems": [
@@ -536,7 +564,8 @@
    "size": "40 g",
    "desc": "Melem za cijelo tijelo, bez ikakvih mirisa i eteričnih ulja.",
    "details": "Macerat kamilice, shea, kokosov maslac i pravi pčelinji vosak. Od pete do guze. Bez boje, bez mirisa, bez eteričnih ulja.",
-   "image": "images/guzilica-40g.png"
+   "image": "images/guzilica-40g.png",
+   "prio": 3
   }
  ]
 }

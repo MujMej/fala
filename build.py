@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).parent
 src = (ROOT / "src/body.html").read_text()
 data = json.loads((ROOT / "src/proizvodi.json").read_text())
 
-FIELDS = ("id", "name", "price", "size", "sizeOptions", "variants", "desc", "image", "variantImages", "sizeImages")
+FIELDS = ("id", "name", "price", "size", "sizeOptions", "variants", "desc", "image", "variantImages", "sizeImages", "prio")
 keep = {k: [{f: x[f] for f in FIELDS if x.get(f) is not None} for x in v] for k, v in data.items()}
 
 body = src.replace("__DATA__", json.dumps(keep, ensure_ascii=False))

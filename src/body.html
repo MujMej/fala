@@ -1420,7 +1420,8 @@ function understand(q){
   const bms = [...f.matchAll(/(?:\bdo\b|ispod|budzet\w*|max\w*)\s*(\d{1,3})|(\d{1,3})\s*(?:km\b|maraka|marke)/g)];
   const bm = bms[bms.length - 1];   // vrijedi zadnji upisani budžet
   const budget = bm ? +(bm[1] || bm[2]) : 0;
-  return {f, types, scents, named, who: pick(WHO), gift: OCC.test(f), needs, budget,
+  const many = /vise (proizvoda|stvari|sitnica|komada)|sto vise|puno (stvari|proizvoda|sitnica)|nekoliko (stvari|proizvoda|sitnica)/.test(f);
+  return {f, types, scents, named, who: pick(WHO), gift: OCC.test(f), needs, budget, many,
           words: f.split(/[^a-z0-9]+/).filter(w => w.length > 3)};
 }
 function scoreAll(u){
@@ -1442,6 +1443,7 @@ function scoreAll(u){
       if (!w) continue; sc += 4 * w;
     }
     sc += p.kind === "buy" ? 2 : p.kind === "ask" ? 1 : -3;
+    sc += 2 * (p.prio || 1);   // prvo ono što se najviše isplati
     out.push({p, sc, v: pickV});
   }
   return out.sort((a, b) => b.sc - a.sc);
@@ -1459,14 +1461,16 @@ function ideas(u, ranked){
     while (u.budget && items.length > 2 && sum() > u.budget) items.pop();
     if (items.length < 2 || (u.budget && sum() > u.budget)) return;
     if (u.budget && !/^Mali/.test(title)) {
-      // veći budžet: veća pakovanja, ravnomjerno po stavkama
-      for (let changed = true; changed;) {
-        changed = false;
-        for (const it of items) {
-          const next = upgrades(it).find(c => c.price > itemPrice(it) && sum() - itemPrice(it) + c.price <= u.budget);
-          if (next) { Object.assign(it, {p: next.p, v: next.v, size: next.size}); changed = true; }
-        }
-      }
+      // veći budžet: najbolja kombinacija pakovanja do budžeta, pa ono što se više isplati
+      const opts = items.map(it => upgrades(it).filter(c => c.price >= itemPrice(it) || c.p.id === it.p.id));
+      let best = null;
+      const walk = (k, acc, tot, pr) => {
+        if (tot > u.budget) return;
+        if (k === opts.length) { const sc = tot * 10 + pr; if (!best || sc > best.sc) best = {sc, acc: acc.slice()}; return; }
+        for (const c of opts[k]) { acc.push(c); walk(k + 1, acc, tot + c.price, pr + (c.p.prio || 1)); acc.pop(); }
+      };
+      walk(0, [], 0, 0);
+      if (best) best.acc.forEach((c, k) => Object.assign(items[k], {p: c.p, v: c.v, size: c.size}));
       // ostane li mjesta, dodaj ono što ide uz prvi proizvod
       const t = [...typeOf(items[0].p)][0], pp = PAIR[t] && products.find(x => x.id === PAIR[t] && x.kind === "buy");
       if (pp && !items.some(i => i.p.id === pp.id || i.p.group === pp.group) && sum() + priceOf(pp) <= u.budget)
@@ -1499,6 +1503,20 @@ function upgrades(it){
     (it.v ? (x.variants || []).includes(it.v) : !x.variants))));
   return same.flatMap(x => (x.sizeOptions || [{label: "", price: x.price}]).map(o => ({p: x, v: it.v && (x.variants || []).includes(it.v) ? it.v : (x.variants ? x.variants[0] : ""), size: o.label, price: o.price})))
     .sort((a, b) => a.price - b.price);
+}
+function manySet(u){
+  if (!u.budget) return null;
+  const kids = u.types.includes("djeca"), seen = new Set(), its = [];
+  const cand = products.filter(x => x.kind === "buy" && x.line !== "kreativno" && x.line !== "nura" && (kids || x.group !== "Za djecu"))
+    .map(x => { const h = scentHit(x, u.scents); return {p: x, v: (h || {}).variant || (x.variants ? x.variants[0] : ""), size: x.sizeOptions ? x.sizeOptions[0].label : "", price: priceOf(x), hit: h ? 1 : 0}; })
+    .sort((a, b) => a.price - b.price || b.hit - a.hit || (b.p.prio || 1) - (a.p.prio || 1));
+  let tot = 0;
+  for (const c of cand) { if (its.length >= 6) break; if (seen.has(c.p.group) || tot + c.price > u.budget) continue; seen.add(c.p.group); its.push(c); tot += c.price; }
+  // ostane li novca, još po jedan komad drugog mirisa
+  for (const c of cand) { if (its.length >= 8) break; if (tot + c.price > u.budget || !c.p.variants) continue;
+    const used = its.filter(x => x.p.id === c.p.id).map(x => x.v), v = c.p.variants.find(x => !used.includes(x));
+    if (v && used.length < 2) { its.push({...c, v}); tot += c.price; } }
+  return its.length >= 3 ? {title: "Što više za " + u.budget + " KM", note: its.length + " stvari, svaka po malo. Dobro za probu ili da se podijeli.", items: its, total: tot} : null;
 }
 function addSet(items){
   items.filter(i => i.p.kind === "buy").forEach(i => addItem({id: i.p.id, variant: i.v || "", size: i.size || (i.p.sizeOptions ? i.p.sizeOptions[0].label : "")}));
@@ -1534,9 +1552,11 @@ function answer(q){
   if (u.types.includes("slika")) say.push(`Originalne slike su u galeriji na <a href="https://mujmej.art" target="_blank" rel="noopener">mujmej.art</a>. Ovdje možeš naručiti sliku po želji ili ručno slikanu čestitku.`);
   const ranked = scoreAll(u).filter(r => !u.budget || r.p.kind !== "buy" || priceOf(r.p) <= u.budget);
   lastSets = ideas(u, ranked);
-  if (lastSets.length) say.push(u.gift ? "Evo nekoliko ideja za poklon" + (u.budget ? " do " + u.budget + " KM" : "") + ". Najčešće se uzima ritual set: piling, kupka i balzam. Svaki set mogu spakovati kao poklon s ručno rađenom karticom (+5 KM)." : "Evo šta bih predložila" + (u.budget ? " do " + u.budget + " KM" : "") + ":");
+  const ms = manySet(u); if (ms) lastSets[u.many ? "unshift" : "push"](ms);
+  if (u.many && lastSets.length) say.push("Za " + u.budget + " KM najviše dobiješ ovako: više manjih stvari, svaka drugačija. Ispod su i veća pakovanja ako se predomisliš.");
+  else if (lastSets.length) say.push(u.gift ? "Evo nekoliko ideja za poklon" + (u.budget ? " do " + u.budget + " KM" : "") + ". Najčešće se uzima ritual set: piling, kupka i balzam. Svaki set mogu spakovati kao poklon s ručno rađenom karticom (+5 KM)." : "Evo šta bih predložila" + (u.budget ? " do " + u.budget + " KM" : "") + ":");
   else if (ranked.length) say.push(u.named.length ? `Evo šta imam s mirisom: ${u.named.join(", ")}.` : u.needs.includes("opustanje") ? "Za opuštanje biram lavandu, kamilicu i vanilu:" : "Evo šta sam našla:");
-  const top = ranked.slice(0, 6);
+  const top = (u.budget ? ranked.filter(r => r.p.kind === "buy") : ranked).slice(0, 6);
   if (!top.length && !lastSets.length && say.length) { helperOut.innerHTML = `<p class="say">${say.join(" ")}</p>`; return; }
   if (!top.length && !lastSets.length) {
     helperOut.innerHTML = `<p class="say">Nisam našla ništa za „${esc(q)}”. Probaj drugim riječima (npr. piling, kupka, za stopala, poklon za mamu) ili me pitaj direktno: <a href="${ask("tražim " + q)}" target="_blank" rel="noopener">piši na WhatsApp</a>.</p>`;
