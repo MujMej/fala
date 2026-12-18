@@ -121,8 +121,8 @@
     "Kamilica + Neven + Kantarion",
     "Vanila + Kokos"
    ],
-   "desc": "Prhka kupka sa više soli i bilja, uz drvenu kašičicu gratis.",
-   "details": "Odličan izbor za one koji nemaju kadu, žele kupku za lavor ili vole sami dozirati količinu proizvoda. Dolazi u prirodnoj kesici sa drvenom kašičicom gratis.",
+   "desc": "Prhka kupka sa više soli i bilja, s drvenom kašičicom.",
+   "details": "Odličan izbor za one koji nemaju kadu, žele kupku za lavor ili vole sami dozirati količinu proizvoda. Dolazi u prirodnoj kesici sa drvenom kašičicom.",
    "image": "images/refill-main.png",
    "variantImages": {
     "Lavanda": "images/refill-lavanda.png",
@@ -146,7 +146,7 @@
     "Kamilica + Neven + Kantarion",
     "Vanila + Kokos"
    ],
-   "desc": "Prhka kupka sa više soli i bilja, uz drvenu kašičicu gratis.",
+   "desc": "Prhka kupka sa više soli i bilja, s drvenom kašičicom.",
    "details": "Veće pakovanje refill kupke za više korištenja, za lavor, stopala ili lične rituale kupanja bez kade.",
    "image": "images/refill-main.png",
    "variantImages": {
@@ -422,7 +422,7 @@
   },
   {
    "id": "foot-package-9",
-   "name": "Kuglice za stopala, 9 kom (8 + 1 gratis)",
+   "name": "Kuglice za stopala, 9 kom",
    "price": 16,
    "size": "9 kom",
    "desc": "Paket 9 komada za poklon ili ličnu rutinu njege.",
@@ -431,7 +431,7 @@
   },
   {
    "id": "foot-package-16",
-   "name": "Kuglice za stopala, 16 kom (15 + 1 gratis)",
+   "name": "Kuglice za stopala, 16 kom",
    "price": 30,
    "size": "16 kom",
    "desc": "Veći paket za redovnu njegu ili poklon set.",
@@ -514,9 +514,9 @@
    "id": "acc-mini-ceger",
    "name": "Mali ceger s printom",
    "price": 14,
-   "size": "oko 20 × 22 cm",
+   "size": "prečnik 30 cm",
    "desc": "Mali platneni ceger s mojim crtežom. Stane balzam, ključevi, novčanik i dobra volja.",
-   "details": "Platno s crvenim ručkama, oko 20 × 22 cm. Print je moj crtež, prenesen na platno peglom. Prati se ručno, naopako, i ne pegla se preko printa.",
+   "details": "Platno s crvenim ručkama, prečnik 30 cm. Print je moj crtež, prenesen na platno peglom. Prati se ručno, naopako, i ne pegla se preko printa.",
    "image": "images/ceger-mali.png"
   },
   {

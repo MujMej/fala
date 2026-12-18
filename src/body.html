@@ -127,7 +127,7 @@ a.add{text-decoration:none;display:inline-block}
 .steps3 li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font:600 1rem var(--display)}
 .steps3 b{font-weight:500} .steps3 span{font-size:.86rem;color:var(--muted)}
 @media (max-width:760px){.steps3{grid-template-columns:1fr;gap:16px}}
-.giftnote{margin:-4px 0 6px;font-size:.84rem;color:var(--muted);font-style:italic}
+.order-steps{grid-column:1/-1}.order-steps ol{margin:.4em 0 .8em;padding-left:1.3em;display:grid;gap:6px}.order-steps li{line-height:1.5}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -380,7 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="tag">Prirodna njega i plodovi s imanja, ručno i u malim serijama.</p>
       <p>Kozmetika od macerata ljekovitog bilja, Bossonoga kupke za stopala, a od iduće sezone i čajevi, voće i med s imanja u Aleksićima.</p>
       <form class="ask" id="heroAsk" role="search"><input id="heroQ" type="search" aria-label="Šta tražiš?" placeholder="Šta tražiš? npr. poklon za rođendan, žena, ruža" autocomplete="off"><button class="btn" type="submit">Pitaj</button></form>
-      <ul class="facts-inline"><li>Narudžba preko WhatsAppa</li><li>Pošta u BiH 8–10 KM</li><li>Preuzimanje u Banjoj Luci</li><li>Od 30 KM poklon pakovanje gratis</li></ul>
+      <ul class="facts-inline"><li>Narudžba preko WhatsAppa</li><li>Pošta u BiH 8–10 KM</li><li>Preuzimanje u Banjoj Luci</li></ul>
       <div class="actions">
         <a class="btn" href="#granap">Uđi u granap</a>
         <a class="btn ghost" href="#saradnja">Saradnja za firme</a>
@@ -397,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <ol class="steps3">
         <li><b>Izaberi proizvod</b><span>Varijantu i gramažu biraš na kartici proizvoda.</span></li>
         <li><b>Pošalji narudžbu</b><span>Korpa otvara WhatsApp s gotovom porukom.</span></li>
-        <li><b>Potvrda i dostava</b><span>Javim se s potvrdom i rokom, pa šaljem poštom ili predajem lično u Banjoj Luci.</span></li>
+        <li><b>Potvrda i dostava</b><span>Javim se s potvrdom i rokom, pa šaljem poštom ili predajem lično u Banjoj Luci. <a href="#kontakt">Cijeli postupak</a></span></li>
       </ol>
     </div>
   </section>
@@ -666,7 +666,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head"><p class="eyebrow">Kontakt i dostava</p><h2>Javi se</h2></div>
       <div class="info">
-        <div><h3>Narudžbe</h3><p>Složi korpu i pošalji: narudžba mi stiže kao poruka na WhatsApp. Za pitanja piši na <span class="sel">contact.bossonoga@gmail.com</span>.</p></div>
+        <div class="order-steps"><h3>Kako naručiti</h3><ol>
+          <li><b>Izaberi proizvod.</b> Na kartici izaberi miris i gramažu, pa klikni <i>Dodaj</i>. Možeš dodati koliko god hoćeš proizvoda.</li>
+          <li><b>Otvori korpu.</b> Dugme <i>Korpa</i> je gore desno. Tu mijenjaš količine.</li>
+          <li><b>Upiši podatke.</b> Ime, telefon i grad. Ako šaljem poštom, i adresu.</li>
+          <li><b>Izaberi dostavu, plaćanje i pakovanje.</b> Preuzimanje u Banjoj Luci ili pošta; pouzećem ili uplata na račun. U napomenu napiši kome je poklon i šta da piše na kartici.</li>
+          <li><b>Pošalji.</b> Klikni <i>Pošalji narudžbu na WhatsApp</i>. Otvori se gotova poruka, samo pritisni <i>Pošalji</i>.</li>
+          <li><b>Potvrda.</b> Javim se s potvrdom, ukupnim iznosom i rokom. Pravim u malim serijama, pa za neke proizvode treba par dana.</li>
+          <li><b>Plaćanje i dostava.</b> Pouzećem plaćaš poštaru. Za uplatu na račun podatke šaljem u potvrdi, a paket krene kad uplata stigne.</li>
+        </ol><p>Nemaš WhatsApp? Piši na <span class="sel">contact.bossonoga@gmail.com</span> šta želiš i kontakt telefon.</p></div>
         <div><h3>Dostava</h3><p>Banja Luka: preuzimanje ili dogovor, bez poštarine.<br>Pošta u BiH: 8 KM uz uplatu na račun, 10 KM pouzećem.</p></div>
         <div><h3>Ako nešto nije u redu</h3><p>Javi se u roku od 3 dana i pošalji fotografiju. Male razlike u boji i mirisu između serija nisu greška nego ručni rad.</p></div>
       </div>
@@ -697,8 +705,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <label>Dostava<select id="f-ship"><option value="local">Banja Luka, preuzimanje</option><option value="post">Pošta BiH</option></select></label>
         <label>Plaćanje<select id="f-pay"><option value="cod">Pouzećem</option><option value="bank">Uplata na račun</option></select></label>
       </div>
-      <label>Pakovanje<select id="f-gift"><option value="0">Obično pakovanje</option><option value="2" selected>Poklon pakovanje (+2 KM, od 30 KM gratis)</option><option value="5">Poklon pakovanje i ručno rađena kartica (+5 KM, od 30 KM samo +3 KM)</option></select></label>
-      <p class="giftnote" id="giftNote" aria-live="polite"></p>
+      <label>Pakovanje<select id="f-gift"><option value="0">Bez posebne ambalaže</option><option value="2">Poklon pakovanje (+2 KM)</option><option value="5">Poklon pakovanje i ručno rađena kartica (+5 KM)</option></select></label>
       <label>Napomena (kome je poklon, tekst za karticu…)<textarea id="f-note" rows="2" maxlength="500"></textarea></label>
     </form>
   </div>
@@ -961,11 +968,9 @@ function addItem(it){
   save(); renderCart();
 }
 const $ = id => document.getElementById(id);
-const GRATIS = 30;
 function totals(){
   const items = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const v = +$("f-gift").value;
-  const gift = items >= GRATIS ? Math.max(0, v - 2) : v;
+  const gift = +$("f-gift").value;
   const ship = $("f-ship").value === "post" ? ($("f-pay").value === "bank" ? 8 : 10) : 0;
   return {items, gift, ship, total: items + gift + ship};
 }
@@ -976,14 +981,13 @@ function renderCart(){
   $("s-items").textContent = t.items + " KM";
   $("s-extra").textContent = (t.gift + t.ship) + " KM";
   $("s-total").textContent = t.total + " KM";
-  $("giftNote").textContent = !t.items ? "" : t.items >= GRATIS ? "Od 30 KM poklon pakovanje je na meni. I još nešto sitno unutra, što nisi naručio/la. Ne pitaj šta, iznenađenje je." : "Još " + (GRATIS - t.items) + " KM do besplatnog poklon pakovanja. Samo kažem.";
   $("send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message());
 }
 function message(){
   const t = totals();
   const lines = cart.map(i => `• ${i.qty} × ${i.name}${i.variant ? " (" + i.variant + ")" : ""}${i.sizeLabel ? ", " + i.sizeLabel : ""} = ${i.price * i.qty} KM`);
   const ship = $("f-ship").value === "post" ? "Pošta BiH, " + ($("f-pay").value === "bank" ? "uplata na račun" : "pouzećem") : "Banja Luka, preuzimanje";
-  const gift = $("f-gift").selectedOptions[0].textContent.replace(/ \(.*\)$/, "") + (totals().gift ? " (+" + totals().gift + " KM)" : $("f-gift").value === "0" ? "" : " (gratis)");
+  const gift = $("f-gift").selectedOptions[0].textContent;
   return ["Zdravo! Narudžba sa fala:", ...lines, "", "Pakovanje: " + gift, "Dostava: " + ship, "Ukupno: " + t.total + " KM", "",
     "Ime: " + $("f-name").value, "Telefon: " + $("f-phone").value, "Grad: " + $("f-city").value, "Adresa: " + $("f-addr").value,
     $("f-note").value ? "Napomena: " + $("f-note").value : ""].filter((l,i,a) => l !== "" || a[i-1] !== "").join("\n");
