@@ -347,6 +347,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .who{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
 .who .note-card{background:var(--sheet);border:1px solid var(--line);padding:28px 30px;transform:rotate(-1deg);box-shadow:0 10px 30px -18px rgba(60,40,80,.35)}
 .who .note-card p{margin:0 0 .8em;font-size:.98rem}
+.who .note-card{position:relative;overflow:hidden;isolation:isolate}
+.who .note-card::before{content:"";position:absolute;inset:0;z-index:-1;background:url("images/mejra-imanje.webp") 50% 45%/cover no-repeat;opacity:.17;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 55%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 55%,#000 35%,transparent 100%)}
+.who .ko-q{margin:0 0 14px}
 .who .sign{font:400 2.2rem/1 var(--hand);color:var(--lav);margin-top:6px}
 .season{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .season span{background:var(--chip);border-radius:999px;padding:.45em 1em;font-size:.84rem}
@@ -564,7 +567,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section data-page="pocetna" id="ko">
     <div class="wrap who">
       <div class="note-card">
-        <p class="eyebrow">Ko pravi fala</p>
+        <h2 class="ko-q">Ko je fala<span class="ba">, ba</span>?</h2>
         <p>Zovem se Mejra. Slikam, sadim i pravim stvari rukama. Na imanju u Aleksićima obnavljam stari voćnjak, a uskoro gradim i malu kuću u kojoj ću živjeti i raditi.</p>
         <p>Sve što je ovdje nastaje u mojim rukama ili na mojoj zemlji: bilje sušim sama, ulje odležava u mojim teglama, a Nura je pletivo moje mame. Fala je moja zahvalnost tijelu, zemlji i ljudima koji ovo kupuju.</p>
         <div class="sign">mujmej</div>
