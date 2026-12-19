@@ -94,7 +94,7 @@ with sync_playwright() as p:
     pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     pg.click('[data-tab="zumra"]'); pg.wait_for_timeout(200)
     gz = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
-    check("Zumra je posebna linija s maceratima, kosom i radionicama", gz == ["Macerati", "Njega kose", "Radionice"], str(gz))
+    check("Zumra je posebna linija s maceratima i njegom kose", gz == ["Macerati", "Njega kose"], str(gz))
     pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     check("Nema komercijalnog pilinga ni 'po mom receptu'", pg.locator('.card[data-id="scrub-commercial"]').count() == 0
           and "po mom receptu" not in pg.content())
@@ -205,7 +205,7 @@ with sync_playwright() as p:
         pg.fill("#helperQ", q); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
         return pg.inner_html("#helperOut .say")
     check("Pomoćnica: usvoji stablo, radionice, pletivo, višak, biljka",
-          'href="#usvoji"' in say("usvoji stablo") and 'href="#radionice"' in say("radionice za djecu")
+          'href="#usvoji"' in say("usvoji stablo") and 'href="#radionice"' in say("radionice za djecu") and 'href="#radionice"' in say("radionica batika")
           and 'href="#nura"' in say("pletene priglavke") and "nema viška" in say("ima li viška luka")
           and 'href="#biljka-kantarion"' in say("kantarion"))
     pg.keyboard.press("Escape")
