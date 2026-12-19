@@ -138,6 +138,7 @@ a.add{text-decoration:none;display:inline-block}
 .pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);padding:10px 14px;margin:10px 0;font-size:.9rem}
 .hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
 .btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink);justify-content:center}
+.line .parent{font-size:.72rem;letter-spacing:.08em;color:var(--sage);margin-bottom:-4px}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -748,19 +749,19 @@ const WA = "38762456915";
 const img = p => p ? "images/" + p.split("/").pop().replace(/\.[^.]+$/, "").replace(/ž/g, "z") + ".webp" : "";
 
 const LINES = [
-  {key:"njega", name:"fala izvana", text:"Za kožu, najveći organ: pilinzi, balzami, bathbombe, melemi i čvrsti parfemi, a uskoro losioni, ulja i šimeri.", on:true},
-  {key:"zumra", name:"Zumra", text:"Macerati: suho bilje 40 dana u ulju. Za kosu, masažu i njegu kože; češalj s maceratom po tvojoj kosi i macerat po mjeri. Samo bilje i ulje.", on:true},
-  {key:"bossonoga", name:"Bossonoga", text:"Samo za stopala: kuglice i soli za kupku stopala. Jedna kuglica, jedna nožica.", on:true},
-  {key:"iznutra", name:"fala iznutra", text:"S imanja i iz šume: čajevi i mješavine za herbalnu saunu, sušene i zaleđene višnje i trešnje, med i medni proizvodi, prerađevine od bilja, tikve i orašastih plodova.", on:true, badge:"uskoro"},
-  {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"},
-  {key:"nura", name:"Nura", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"}
+  {key:"njega", name:"fala izvana", text:"Za kožu, najveći organ: pilinzi, balzami, bathbombe, melemi i čvrsti parfemi. U fala izvana su i moje tri linije: Zumra, Bossonoga i Nura.", on:true},
+  {key:"zumra", name:"Zumra", parent:"njega", text:"Macerati: suho bilje 40 dana u ulju. Za kosu, masažu i njegu kože; češalj s maceratom po tvojoj kosi i macerat po mjeri. Samo bilje i ulje.", on:true},
+  {key:"bossonoga", name:"Bossonoga", parent:"njega", text:"Samo za stopala: kuglice i soli za kupku stopala. Jedna kuglica, jedna nožica.", on:true},
+  {key:"nura", name:"Nura", parent:"njega", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"},
+  {key:"iznutra", name:"fala iznutra", text:"Čajevi od bilja s imanja, a uskoro i med. Višak s imanja prodajem na vrhu Granapa.", on:true, badge:"uskoro"},
+  {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"}
 ];
 const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["zumra","Za kosu"], macerates:["zumra","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
   njega:["Pilinzi","Balzami","Bathbombs","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
   zumra:["Macerati","Za kosu"],
-  iznutra:["Čajevi i saune","Voće","Med i pčelinji proizvodi","Iz bašte i voćnjaka"],
+  iznutra:["Čajevi","Med i pčelinji proizvodi"],
   kreativno:["Slike i čestitke","Oslikano posuđe","Drvene daske","Cekeri i šivene kese"],
   nura:["Pletivo","Nura × Bossonoga"]
 };
@@ -795,7 +796,7 @@ const NOTES = {
   "Slike i čestitke":"Slikam naivne slike i čestitke, svaku posebno i rukom. Tekst u čestitki pišem po tvojoj želji.",
   "Macerati":"Zumra su moji macerati: svaka osušena biljka odležava sama u hladno cijeđenom ekstra djevičanskom maslinovom ulju, 40 dana zaštićena od svjetla. Od macerata nastaju balzami, losioni i ulja.",
   "Kuglice za stopala":"Jedna kuglica, jedna nožica.",
-  "Čajevi i saune":"Bilje sa imanja i iz šume, brano u svoje vrijeme i sušeno u hladu.",
+  "Čajevi":"Bilje sa imanja i iz šume, brano u svoje vrijeme i sušeno u hladu.",
   "Med i pčelinji proizvodi":"Do pet košnica u bagremovoj šumi na imanju. Pčele oprašuju voćnjak, a višak meda dolazi ovdje.",
   "Voće":"Autohtone sorte iz obnovljenog starog voćnjaka. Zaleđeno voće samo uz lično preuzimanje."
 };
@@ -805,14 +806,9 @@ const EXTRA = [
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
   {id:"x-ulje-sunce", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za sunčanje", desc:"Biljno ulje za ljetnu kožu. Ne sadrži zaštitni faktor."},
   {id:"x-simer", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"jar", name:"Prirodni šimer", desc:"Šimer za tijelo od prirodnih sastojaka."},
-  {id:"i-caj", line:"iznutra", group:"Čajevi i saune", kind:"soon", art:"tea", name:"Čajne mješavine", desc:"Mješavine ljekovitog bilja sa imanja: kamilica, menta, neven, žalfija i druge."},
-  {id:"i-sauna", line:"iznutra", group:"Čajevi i saune", kind:"soon", art:"sauna", name:"Mješavine za herbalnu saunu", desc:"Velike kese bilja koje se kače u saunu iznad peći i mirišu cijelu kabinu."},
-  {id:"i-suseno", line:"iznutra", group:"Voće", kind:"soon", art:"fruit", name:"Sušeno voće", desc:"Višnje, trešnje, jabuke i šljive iz voćnjaka, sušene bez dodataka."},
-  {id:"i-zaledjeno", line:"iznutra", group:"Voće", kind:"soon", art:"fruit", name:"Zaleđeno voće", desc:"Višnje i trešnje iz voćnjaka, zaleđene u sezoni."},
+  {id:"i-caj", line:"iznutra", group:"Čajevi", kind:"soon", art:"tea", name:"Čajne mješavine", desc:"Mješavine ljekovitog bilja sa imanja: kamilica, menta, neven, žalfija i druge."},
   {id:"i-med", line:"iznutra", group:"Med i pčelinji proizvodi", kind:"soon", art:"honey", name:"Med", desc:"Med iz bagremove šume na imanju, kad pčele dođu."},
   {id:"i-med-orasi", line:"iznutra", group:"Med i pčelinji proizvodi", kind:"soon", art:"honey", name:"Med s orašastim plodovima", desc:"Med s orasima i lješnjacima."},
-  {id:"i-tikva", line:"iznutra", group:"Iz bašte i voćnjaka", kind:"soon", art:"pumpkin", name:"Čips od tikve", desc:"Tanko sušeni listići tikve."},
-  {id:"i-bundeva", line:"iznutra", group:"Iz bašte i voćnjaka", kind:"soon", art:"pumpkin", name:"Sjemenke i ulje bundeve", desc:"Pržene sjemenke i hladno cijeđeno ulje bundeve."},
   {id:"x-sal", line:"nura", group:"Pletivo", kind:"ask", art:"scarf", name:"Pleteni šal", desc:"Topao vuneni šal. Boja i dužina po dogovoru."},
   {id:"x-priglavke", line:"nura", group:"Pletivo", kind:"ask", art:"slipper", name:"Priglavke", desc:"Pletene priglavke za hladne podove: prugaste, s narodnim šarama ili jednobojne. Javi broj noge i boju."},
   {id:"x-carape", line:"nura", group:"Pletivo", kind:"ask", art:"slipper", name:"Duge pletene čarape", desc:"Prugaste čarape do koljena, pletene na pet igala. Javi broj noge i dvije boje za pruge."},
@@ -865,7 +861,7 @@ const drawing = k => `<div class="draw" aria-hidden="true"><svg viewBox="0 0 200
 
 /* lines */
 const linesEl = document.getElementById("lines");
-linesEl.innerHTML = LINES.map(l => `<button class="line" type="button" data-line="${l.key}"><span class="state${l.badge === "uskoro" ? " soon" : ""}">${l.badge || "u prodaji"}</span><h3>${l.name}</h3><p>${l.text}</p></button>`).join("");
+linesEl.innerHTML = LINES.map(l => `<button class="line${l.parent ? " sub" : ""}" type="button" data-line="${l.key}"><span class="state${l.badge === "uskoro" ? " soon" : ""}">${l.badge || "u prodaji"}</span>${l.parent ? `<span class="parent">dio fala izvana</span>` : ""}<h3>${l.name}</h3><p>${l.text}</p></button>`).join("");
 linesEl.addEventListener("click", e => {
   const b = e.target.closest("[data-line]"); if (!b) return;
   const l = LINES.find(x => x.key === b.dataset.line);
@@ -930,10 +926,10 @@ function groupsHtml(key){
 function renderGrid(){
   gridK.innerHTML = groupsHtml("kreativno");
   gridN.innerHTML = groupsHtml("nura");
-  const lines = SHOP.filter(l => tab === "all" || l.key === tab);
+  const lines = SHOP.filter(l => tab === "all" || l.key === tab || (tab === "njega" && l.parent === "njega"));
   let html = "";
   for (const l of lines) {
-    if (tab === "all") html += `<div class="lh"><h3>${l.name}</h3><p>${esc(l.text)}</p></div>`;
+    if (tab === "all" || l.key !== tab) html += `<div class="lh"><h3>${l.parent ? "fala izvana · " : ""}${l.name}</h3><p>${esc(l.text)}</p></div>`;
     html += groupsHtml(l.key);
   }
   grid.innerHTML = html;
@@ -1462,7 +1458,7 @@ const NEEDS = {
 };
 const GROUP_TYPE = {"Pilinzi":"piling","Balzami":"balzam","Bathbombs":"bathbomb","Za djecu":"djeca","Kuglice za stopala":"stopala","Soli za stopala":"stopala",
   "Macerati":"macerat","Čvrsti parfemi":"parfem","Cekeri i šivene kese":"ceker","Pletivo":"pletivo","Nura × Bossonoga":"pletivo","Oslikano posuđe":"posudje","Drvene daske":"posudje","Slike i čestitke":"slika",
-  "Čajevi i saune":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Za kosu":"kosa","Ulja i šimeri":"macerat"};
+  "Čajevi":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Za kosu":"kosa","Ulja i šimeri":"macerat"};
 const WHO_TYPES = {zena:["piling","bathbomb","balzam","ceker","macerat"], muskarac:["parfem","stopala","piling","balzam"]};
 const typeOf = p => { const t = new Set([GROUP_TYPE[p.group]]); if (p.group === "Za djecu") t.add("bathbomb"); if (/čestitk/i.test(p.name)) t.add("cestitka"); return t; };
 const scentHit = (p, scents) => {

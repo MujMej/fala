@@ -81,6 +81,7 @@ with sync_playwright() as p:
     groups = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
     check("fala izvana ima pilinge, balzame, bathbombs i parfeme",
           all(g in groups for g in ["Pilinzi", "Balzami", "Bathbombs", "Čvrsti parfemi"]), str(groups))
+    check("fala izvana obuhvata i Zumru i Bossonogu", all(g in groups for g in ["Macerati", "Za kosu", "Kuglice za stopala"]), str(groups))
     pg.click('[data-tab="zumra"]'); pg.wait_for_timeout(200)
     gz = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
     check("Zumra je posebna linija s maceratima i kosom", gz == ["Macerati", "Za kosu"], str(gz))
@@ -92,10 +93,10 @@ with sync_playwright() as p:
     pg.click('[data-tab="iznutra"]'); pg.wait_for_timeout(200)
     gi = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
     soon = pg.inner_text("#grid .soonbox") if pg.locator("#grid .soonbox").count() else ""
-    check("fala iznutra: čajevi, saune, voće, med, tikva u pripremi",
-          all(w in soon for w in ["Čajne mješavine", "herbalnu saunu", "Sušeno voće", "Med s orašastim", "Čips od tikve"]), soon[:120])
+    check("fala iznutra: čajevi i med u pripremi, bez saune, voća i tikve",
+          all(w in soon for w in ["Čajne mješavine", "Med s orašastim"]) and not any(w in soon for w in ["saun", "Sušeno voće", "tikve"]), soon[:120])
     check("Proizvodi u pripremi su u kompaktnoj listi s dugmetom", pg.locator('#grid .soonbox').count() == 1
-          and "herbalnu saunu" in pg.inner_text('#grid .soonbox') and pg.locator('.card[data-id="i-sauna"]').count() == 0)
+          and "Čajne mješavine" in pg.inner_text('#grid .soonbox') and pg.locator('.card[data-id="i-caj"]').count() == 0)
     pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     sast = pg.locator(".sastav").count()
     check("Proizvodi imaju sastav na klik", sast >= 10, f"{sast} proizvoda sa sastavom")
