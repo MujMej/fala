@@ -738,16 +738,18 @@ const WA = "38762456915";
 const img = p => p ? "images/" + p.split("/").pop().replace(/\.[^.]+$/, "").replace(/ž/g, "z") + ".webp" : "";
 
 const LINES = [
-  {key:"njega", name:"fala izvana", text:"Za kožu, najveći organ: pilinzi, balzami, bathbombe, macerati i čvrsti parfemi, a uskoro losioni, ulja i šimeri.", on:true},
+  {key:"njega", name:"fala izvana", text:"Za kožu, najveći organ: pilinzi, balzami, bathbombe, melemi i čvrsti parfemi, a uskoro losioni, ulja i šimeri.", on:true},
+  {key:"zumra", name:"Zumra", text:"Macerati: suho bilje 40 dana u ulju. Za kosu, masažu i njegu kože; češalj s maceratom po tvojoj kosi i macerat po mjeri. Samo bilje i ulje.", on:true},
   {key:"bossonoga", name:"Bossonoga", text:"Samo za stopala: kuglice i soli za kupku stopala. Jedna kuglica, jedna nožica.", on:true},
   {key:"iznutra", name:"fala iznutra", text:"S imanja i iz šume: čajevi i mješavine za herbalnu saunu, sušene i zaleđene višnje i trešnje, med i medni proizvodi, prerađevine od bilja, tikve i orašastih plodova.", on:true, badge:"uskoro"},
   {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"},
   {key:"nura", name:"Nura", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"}
 ];
-const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["njega","Za kosu"], macerates:["njega","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
+const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["zumra","Za kosu"], macerates:["zumra","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
-  njega:["Pilinzi","Balzami","Bathbombs","Macerati","Za kosu","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
+  njega:["Pilinzi","Balzami","Bathbombs","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
+  zumra:["Macerati","Za kosu"],
   iznutra:["Čajevi i saune","Voće","Med i pčelinji proizvodi","Iz bašte i voćnjaka"],
   kreativno:["Slike i čestitke","Oslikano posuđe","Drvene daske","Cekeri i šivene kese"],
   nura:["Pletivo","Nura × Bossonoga"]
@@ -781,14 +783,14 @@ const NOTES = {
   "Cekeri i šivene kese":"Cekeri s mojim motivima i platnene kese koje šijem po mjeri.",
   "Drvene daske":"Drvene daske za serviranje, s motivom po dogovoru.",
   "Slike i čestitke":"Slikam naivne slike i čestitke, svaku posebno i rukom. Tekst u čestitki pišem po tvojoj želji.",
-  "Macerati":"Svaka osušena biljka odležava sama u hladno cijeđenom ekstra djevičanskom maslinovom ulju, 40 dana zaštićena od svjetla. Od macerata nastaju balzami, losioni i ulja.",
+  "Macerati":"Zumra su moji macerati: svaka osušena biljka odležava sama u hladno cijeđenom ekstra djevičanskom maslinovom ulju, 40 dana zaštićena od svjetla. Od macerata nastaju balzami, losioni i ulja.",
   "Kuglice za stopala":"Jedna kuglica, jedna nožica.",
   "Čajevi i saune":"Bilje sa imanja i iz šume, brano u svoje vrijeme i sušeno u hladu.",
   "Med i pčelinji proizvodi":"Do pet košnica u bagremovoj šumi na imanju. Pčele oprašuju voćnjak, a višak meda dolazi ovdje.",
   "Voće":"Autohtone sorte iz obnovljenog starog voćnjaka. Zaleđeno voće samo uz lično preuzimanje."
 };
 const EXTRA = [
-  {id:"x-jorgovan", line:"njega", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
+  {id:"x-jorgovan", line:"zumra", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
   {id:"x-losion", line:"njega", group:"Melemi i losioni", kind:"soon", art:"bottle", name:"Losion za tijelo", desc:"Losion od macerata i kokosovog ulja."},
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
   {id:"x-ulje-sunce", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za sunčanje", desc:"Biljno ulje za ljetnu kožu. Ne sadrži zaštitni faktor."},

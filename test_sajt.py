@@ -33,7 +33,7 @@ with sync_playwright() as p:
 
     # 2. sve slike postoje
     pg.goto(URL + "#granap"); pg.wait_for_timeout(200)
-    for t in ["all", "njega", "bossonoga", "iznutra"]:
+    for t in ["all", "njega", "bossonoga", "zumra", "iznutra"]:
         pg.click(f'[data-tab="{t}"]'); pg.wait_for_timeout(150)
     pg.click('[data-tab="all"]')
     for pgname in ["kreativno", "nura", "bilje", "imanje", "saradnja", "kontakt"]:
@@ -79,8 +79,12 @@ with sync_playwright() as p:
     check("Klik na Bossonoga liniju pokazuje samo stopala", groups == ["Kuglice za stopala", "Soli za stopala"], str(groups))
     pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     groups = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
-    check("fala izvana ima pilinge, balzame, bathbombs, macerate i parfeme",
-          all(g in groups for g in ["Pilinzi", "Balzami", "Bathbombs", "Macerati", "Čvrsti parfemi"]), str(groups))
+    check("fala izvana ima pilinge, balzame, bathbombs i parfeme",
+          all(g in groups for g in ["Pilinzi", "Balzami", "Bathbombs", "Čvrsti parfemi"]), str(groups))
+    pg.click('[data-tab="zumra"]'); pg.wait_for_timeout(200)
+    gz = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
+    check("Zumra je posebna linija s maceratima i kosom", gz == ["Macerati", "Za kosu"], str(gz))
+    pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     check("Nema komercijalnog pilinga ni 'po mom receptu'", pg.locator('.card[data-id="scrub-commercial"]').count() == 0
           and "po mom receptu" not in pg.content())
     check("Patkica: figurica svijetli u mraku + upozorenje 3 godine",
@@ -148,7 +152,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.clear()")
 
     # 9. dugmad "Pitaj" nose izabranu varijantu
-    pg.goto(URL + "#granap"); pg.reload(); pg.click('[data-tab="njega"]')
+    pg.goto(URL + "#granap"); pg.reload(); pg.click('[data-tab="zumra"]')
     mc = pg.locator('.card[data-id="macerat-po-mjeri"]')
     mc.locator("[data-variant]").select_option("Lavanda i kamilica"); mc.locator("[data-size]").select_option("1")
     check("Macerat po mjeri: 10 ml roll-on košta 5 KM", mc.locator("[data-price]").inner_text() == "5 KM", mc.locator("[data-price]").inner_text())
