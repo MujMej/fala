@@ -82,7 +82,7 @@ nav a[aria-current="page"]{color:var(--on-deep);text-decoration:underline;text-u
 
 /* hero */
 .herowrap{background:var(--deep);color:var(--on-deep);overflow:hidden}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:40px 72px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding-block:40px 72px}
 .hero .eyebrow{color:var(--on-deep-accent)}
 .hero h1{font:400 clamp(6.5rem,20vw,12rem)/1 var(--hand);transform:rotate(-4deg);transform-origin:left bottom;margin:18px 0 34px 12px;color:var(--on-deep)}
 .hero .tag{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,3.2vw,2.1rem);line-height:1.2;color:var(--on-deep);margin:.4em 0 .6em;max-width:20ch}
@@ -91,26 +91,77 @@ nav a[aria-current="page"]{color:var(--on-deep);text-decoration:underline;text-u
 .hero .btn{background:var(--on-deep);color:var(--deep);border-color:var(--on-deep)}
 .hero .btn.ghost{background:transparent;color:var(--on-deep)}
 .hero figure{margin:0;position:relative}
-.hero figure{max-width:440px;justify-self:end}
+.hero figure{max-width:640px;width:100%;justify-self:end;margin-right:-24px}
 .hero figure img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto;border-radius:2px;transform:rotate(2deg);box-shadow:0 0 0 10px var(--frame)}
-.paleta-anim{position:relative;transform:rotate(-6deg);transform-origin:30.9% 49.8%;opacity:.86;filter:drop-shadow(0 16px 22px rgba(40,30,60,.18));animation:prst 7s ease-in-out infinite}
-@keyframes prst{0%,100%{transform:rotate(-6deg)}25%{transform:rotate(-1deg)}50%{transform:rotate(-7deg)}75%{transform:rotate(-12deg)}}
-.hero figure .paleta-anim img{aspect-ratio:auto;object-fit:contain;box-shadow:none;border-radius:0;transform:none;display:block}
-.hero figure .paleta-anim img.lid{position:absolute;height:auto;animation:poklopac 8s cubic-bezier(.45,.05,.3,1) infinite both;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35));will-change:transform}
-@keyframes poklopac{
- 0%,6%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}
- 16%{transform:rotate(-80deg) scale(1.02)}
- 28%,62%{transform:translate(38%,-46%) rotate(-150deg) scale(1.1);filter:drop-shadow(14px 22px 14px rgba(40,30,20,.32))}
- 76%{transform:rotate(-80deg) scale(1.02)}
- 86%,100%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}}
-@media (prefers-reduced-motion:reduce){.hero figure .paleta-anim img.lid,.paleta-anim{animation:none}}
+.paleta-film{position:relative;display:block;color:inherit;text-decoration:none}
+.paleta-anim{position:relative;transform-origin:30.9% 49.8%;filter:drop-shadow(0 18px 26px rgba(40,30,60,.2));animation:prst 14.0s ease-in-out infinite}
+.paleta-anim .drvo{opacity:.9}
+@keyframes prst{0%,100%{transform:rotate(-6deg) scale(1)}25%{transform:rotate(-1deg) scale(1.01)}50%{transform:rotate(-8deg) scale(1.02)}75%{transform:rotate(-12deg) scale(1.01)}}
+.hero figure .paleta-anim img{aspect-ratio:auto;object-fit:contain;box-shadow:none;border-radius:0;transform:none;display:block;width:100%;height:auto}
+.hero figure .paleta-anim img.lid{position:absolute;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35));will-change:transform;animation:14.0s cubic-bezier(.45,.05,.3,1) infinite both}
+.paleta-anim .etiketa{position:absolute;transform:translate(-50%,-50%);background:var(--frame);color:#2e2a38;border-radius:999px;padding:.35em .8em;font:500 clamp(.62rem,1.6vw,.85rem)/1.15 var(--body);white-space:nowrap;box-shadow:0 6px 16px rgba(40,30,60,.18);text-align:center;opacity:0;animation:14.0s ease-out infinite both;pointer-events:none}
+.paleta-anim .etiketa b{display:block;font:italic 600 1.15em var(--display)}
+.paleta-anim .miris{position:absolute;width:6%;transform:translate(-50%,-100%);opacity:0;animation:14.0s ease-out infinite both;pointer-events:none}
+.paleta-cta{display:block;width:max-content;margin:6px auto 0;padding:.6em 1.2em;border-radius:999px;background:var(--on-deep);color:var(--deep);font:500 .95rem var(--body);animation:cta 14.0s ease-in-out infinite both}
+@keyframes cta{0%,68.57%{transform:scale(1);box-shadow:0 0 0 0 rgba(168,57,90,0)}74.29%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(168,57,90,.18)}80.00%{transform:scale(1);box-shadow:0 0 0 18px rgba(168,57,90,0)}85.71%{transform:scale(1.05)}90.00%,100%{transform:scale(1)}}
+@keyframes lid-bijela{0%,4.29%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}
+ 7.50%{transform:rotate(-90deg) scale(1.03)}
+ 10.71%,60.00%{transform:translate(-20%,-95%) rotate(-170deg) scale(1.08);filter:drop-shadow(12px 20px 14px rgba(40,30,20,.3))}
+ 63.93%{transform:rotate(-60deg) scale(1.03)}
+ 66.43%,100%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}}
+@keyframes et-bijela{0%,12.14%{opacity:0;transform:translate(-50%,-30%) scale(.8)}
+ 14.64%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+ 16.43%,57.86%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 60.00%,100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes mi-bijela{0%,10.71%{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+ 14.29%{opacity:.75}
+ 26.43%,100%{opacity:0;transform:translate(-50%,-220%) scale(1.3)}}
+@keyframes lid-narandzasta{0%,15.71%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}
+ 18.93%{transform:rotate(-90deg) scale(1.03)}
+ 22.14%,61.79%{transform:translate(70%,-55%) rotate(-170deg) scale(1.08);filter:drop-shadow(12px 20px 14px rgba(40,30,20,.3))}
+ 65.71%{transform:rotate(-60deg) scale(1.03)}
+ 68.21%,100%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}}
+@keyframes et-narandzasta{0%,23.57%{opacity:0;transform:translate(-50%,-30%) scale(.8)}
+ 26.07%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+ 27.86%,59.64%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 61.79%,100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes mi-narandzasta{0%,22.14%{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+ 25.71%{opacity:.75}
+ 37.86%,100%{opacity:0;transform:translate(-50%,-220%) scale(1.3)}}
+@keyframes lid-zlatna{0%,27.14%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}
+ 30.36%{transform:rotate(-90deg) scale(1.03)}
+ 33.57%,63.57%{transform:translate(75%,40%) rotate(-170deg) scale(1.08);filter:drop-shadow(12px 20px 14px rgba(40,30,20,.3))}
+ 67.50%{transform:rotate(-60deg) scale(1.03)}
+ 70.00%,100%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}}
+@keyframes et-zlatna{0%,35.00%{opacity:0;transform:translate(-50%,-30%) scale(.8)}
+ 37.50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+ 39.29%,61.43%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 63.57%,100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes mi-zlatna{0%,33.57%{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+ 37.14%{opacity:.75}
+ 49.29%,100%{opacity:0;transform:translate(-50%,-220%) scale(1.3)}}
+@keyframes lid-zelena{0%,38.57%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}
+ 41.79%{transform:rotate(-90deg) scale(1.03)}
+ 45.00%,65.36%{transform:translate(-70%,45%) rotate(-170deg) scale(1.08);filter:drop-shadow(12px 20px 14px rgba(40,30,20,.3))}
+ 69.29%{transform:rotate(-60deg) scale(1.03)}
+ 71.79%,100%{transform:none;filter:drop-shadow(0 2px 2px rgba(40,30,20,.35))}}
+@keyframes et-zelena{0%,46.43%{opacity:0;transform:translate(-50%,-30%) scale(.8)}
+ 48.93%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+ 50.71%,63.21%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 65.36%,100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes mi-zelena{0%,45.00%{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+ 48.57%{opacity:.75}
+ 60.71%,100%{opacity:0;transform:translate(-50%,-220%) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.paleta-anim,.hero figure .paleta-anim img.lid,.paleta-cta{animation:none}.paleta-anim .etiketa,.paleta-anim .miris{display:none}}
 @media (max-width:820px){
  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;column-gap:4px!important;row-gap:0!important}
  .hero>div{display:contents}
  .hero>div>*{grid-column:1/-1}
  .hero .eyebrow{grid-row:1}.hero h1{grid-row:2}
  .hero .tag{grid-row:3;grid-column:1;align-self:center}
- .hero figure{grid-row:3;grid-column:2;max-width:none;justify-self:stretch;align-self:center;margin:0 -8px 0 0}
+ .hero figure{grid-row:3;grid-column:2;max-width:none;width:122%;justify-self:start;align-self:center;margin:-6px 0 0 -26%;z-index:1}
+ .hero .tag{position:relative;z-index:2}
+ .paleta-cta{font-size:.8rem;margin-top:2px}
  .hero>div>p:not(.eyebrow):not(.tag){grid-row:4}.hero>div>form{grid-row:5}.hero>div>ul{grid-row:6}.hero>div>.actions{grid-row:7}}
 @media (max-width:600px){.hero h1{font-size:5.6rem;margin:10px 0 14px 8px}.hero .tag{font-size:1.12rem;margin:.2em 0 .8em}}
 .hero figcaption{position:absolute;left:-18px;bottom:26px;background:var(--frame);color:#2e2a38;padding:.7em 1em;font:400 .78rem/1.4 var(--body);max-width:230px;transform:rotate(-2deg)}
@@ -434,13 +485,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
     <figure>
-      <div class="paleta-anim" role="img" aria-label="Slikarska paleta s limenkama melema koje se otvaraju: bijela, narandžasta, zlatna i zelena">
+      <a class="paleta-film" href="#granap" aria-label="Uđi u granap: čvrsti parfem, topli melem, Guz-i-lica i hladni melem">
+      <div class="paleta-anim">
         <img class="paleta" src="images/paleta-otvorena.webp" alt="" width="900" height="898">
-        <img class="lid" src="images/poklopac-bijela.webp" alt="" style="left:65.889%;top:26.726%;width:15.778%;animation-delay:0s" width="148" height="148">
-        <img class="lid" src="images/poklopac-narandzasta.webp" alt="" style="left:76.444%;top:48.218%;width:18.889%;animation-delay:1.6s" width="178" height="178">
-        <img class="lid" src="images/poklopac-zlatna.webp" alt="" style="left:67.111%;top:70.824%;width:20.889%;animation-delay:3.2s" width="196" height="196">
-        <img class="lid" src="images/poklopac-zelena.webp" alt="" style="left:31.111%;top:71.269%;width:25.333%;animation-delay:4.8s" width="238" height="238">
+        <img class="lid" src="images/poklopac-bijela.webp" alt="" style="left:65.889%;top:26.726%;width:15.778%;animation-name:lid-bijela" width="142" height="142">
+        <svg class="miris" viewBox="0 0 20 60" style="left:76.62%;top:33.05%;animation-name:mi-bijela" aria-hidden="true"><path d="M10 58c-8-8 8-14 0-22s8-14 0-22 4-10 2-12" fill="none" stroke="#fffaf2" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="etiketa" style="left:73.78%;top:34.63%;animation-name:et-bijela" aria-hidden="true"><b>Čvrsti parfem</b>10 KM</span>
+        <img class="lid" src="images/poklopac-narandzasta.webp" alt="" style="left:76.444%;top:48.218%;width:18.889%;animation-name:lid-narandzasta" width="170" height="170">
+        <svg class="miris" viewBox="0 0 20 60" style="left:89.29%;top:55.79%;animation-name:mi-narandzasta" aria-hidden="true"><path d="M10 58c-8-8 8-14 0-22s8-14 0-22 4-10 2-12" fill="none" stroke="#fffaf2" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="etiketa" style="left:85.89%;top:57.68%;animation-name:et-narandzasta" aria-hidden="true"><b>Topli melem</b>10 KM</span>
+        <img class="lid" src="images/poklopac-zlatna.webp" alt="" style="left:67.111%;top:70.824%;width:20.889%;animation-name:lid-zlatna" width="188" height="188">
+        <svg class="miris" viewBox="0 0 20 60" style="left:81.32%;top:79.20%;animation-name:mi-zlatna" aria-hidden="true"><path d="M10 58c-8-8 8-14 0-22s8-14 0-22 4-10 2-12" fill="none" stroke="#fffaf2" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="etiketa" style="left:77.56%;top:81.29%;animation-name:et-zlatna" aria-hidden="true"><b>Guz-i-lica</b>13 KM</span>
+        <img class="lid" src="images/poklopac-zelena.webp" alt="" style="left:31.111%;top:71.269%;width:25.333%;animation-name:lid-zelena" width="228" height="228">
+        <svg class="miris" viewBox="0 0 20 60" style="left:48.34%;top:81.43%;animation-name:mi-zelena" aria-hidden="true"><path d="M10 58c-8-8 8-14 0-22s8-14 0-22 4-10 2-12" fill="none" stroke="#fffaf2" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="etiketa" style="left:43.78%;top:83.96%;animation-name:et-zelena" aria-hidden="true"><b>Hladni melem</b>25 KM</span>
       </div>
+      <span class="paleta-cta">Zaviri u granap →</span>
+      </a>
     </figure>
   </div></div>
 
