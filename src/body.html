@@ -366,7 +366,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#bilje">Bilje</a>
       <a href="#kreativno">Kreativno</a>
       <a href="#imanje">Imanje</a>
-      <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="hbtns">
       <button class="hbtn" id="openHelper" type="button" aria-label="Pitaj pomoćnicu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Pitaj</span></button>
@@ -697,9 +696,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section id="kontakt" data-page="kontakt">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Kontakt i dostava</p><h2>Javi se</h2></div>
+      <div class="head"><p class="eyebrow">Narudžba i dostava</p><h2>Kako naručiti</h2></div>
       <div class="info">
-        <div class="order-steps"><h3>Kako naručiti</h3><ol>
+        <div class="order-steps"><ol>
           <li><b>Izaberi proizvod.</b> Na kartici izaberi miris i gramažu, pa klikni <i>Dodaj</i>. Možeš dodati koliko god hoćeš proizvoda.</li>
           <li><b>Otvori korpu.</b> Dugme <i>Korpa</i> je gore desno. Tu mijenjaš količine.</li>
           <li><b>Upiši podatke.</b> Ime, telefon i grad. Ako šaljem poštom, i adresu.</li>
@@ -718,7 +717,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <a class="sig" href="https://mujmej.art" target="_blank" rel="noopener">with love, mujmej</a>
-    <span>fala.ba · <a href="https://mujmej.art" target="_blank" rel="noopener">mujmej.art</a> · Podaci iz narudžbe koriste se samo za izradu i dostavu.</span>
+    <span>fala.ba · <a href="#kontakt">Kako naručiti i dostava</a> · <a href="https://mujmej.art" target="_blank" rel="noopener">mujmej.art</a> · Podaci iz narudžbe koriste se samo za izradu i dostavu.</span>
   </div>
 </footer>
 
@@ -1107,7 +1106,7 @@ function route(){
     page = holder ? holder.dataset.page : "pocetna";
   }
   document.querySelectorAll("[data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
-  const navPage = {nura:"kreativno", saradnja:"imanje"}[page] || page;
+  const navPage = {nura:"kreativno", saradnja:"imanje", kontakt:"granap"}[page] || page;
   document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + navPage) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
