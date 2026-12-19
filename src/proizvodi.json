@@ -610,5 +610,77 @@
    "details": "Macerat kamilice, shea, kokosov maslac, pčelinji vosak i eterična ulja eukaliptusa i pepermint. Za noge i ramena na kraju dana. Ne na lice; nije za djecu mlađu od 6 godina.",
    "image": "images/melem-hladni.png"
   }
+ ],
+ "hair": [
+  {
+   "id": "kosa-cesalj",
+   "name": "Češalj s maceratom za kosu",
+   "price": 9,
+   "prio": 3,
+   "variants": [
+    "Šumska snaga (ružmarin, kopriva i ricinus)",
+    "Tamni sjaj (korijen čička, list oraha i lavanda)",
+    "Nježno vlasište (neven, kamilica i menta)",
+    "Lagano i svježe (ružmarin, menta i žalfija)",
+    "Za suhu kosu (kamilica, neven i ricinus)"
+   ],
+   "sizeOptions": [
+    {
+     "label": "češalj + 10 ml",
+     "price": 9
+    },
+    {
+     "label": "češalj + 20 ml",
+     "price": 13
+    },
+    {
+     "label": "češalj + 30 ml",
+     "price": 17
+    }
+   ],
+   "desc": "Češalj s aplikatorom i macerat po tvojoj kosi.",
+   "details": "Mješavine: Šumska snaga (ružmarin, kopriva, ricinus), Tamni sjaj (čičak, orah, lavanda), Nježno vlasište (neven, kamilica, menta), Lagano i svježe (ružmarin, menta, žalfija), Za suhu kosu (kamilica, neven, ricinus). Ne znaš koju? Klikni Pitaj i opiši kosu.",
+   "image": "images/kosa-cesalj.png"
+  }
+ ],
+ "macerates": [
+  {
+   "id": "macerat-po-mjeri",
+   "name": "Macerat po mjeri",
+   "price": 3,
+   "prio": 3,
+   "variants": [
+    "Šumska snaga (ružmarin, kopriva i ricinus)",
+    "Tamni sjaj (korijen čička, list oraha i lavanda)",
+    "Nježno vlasište (neven, kamilica i menta)",
+    "Lagano i svježe (ružmarin, menta i žalfija)",
+    "Za suhu kosu (kamilica, neven i ricinus)",
+    "Kantarion",
+    "Kantarion i ružmarin",
+    "Lavanda i kamilica",
+    "Neven i kamilica",
+    "Neven",
+    "Kamilica",
+    "Menta",
+    "Kantarion",
+    "Ružmarin",
+    "Žalfija",
+    "Lavanda",
+    "Kopriva"
+   ],
+   "sizeOptions": [
+    {
+     "label": "5 ml, bočica s pipetom",
+     "price": 3
+    },
+    {
+     "label": "10 ml, roll-on",
+     "price": 5
+    }
+   ],
+   "desc": "Biljka ili mješavina u ulju, onoliko koliko ti treba. Za kosu, masažu ili njegu kože.",
+   "details": "Suho bilje 40 dana u maslinovom ulju, procijeđeno, s vitaminom E. Veće količine po dogovoru.",
+   "image": "images/macerat-bocica.png"
+  }
  ]
 }

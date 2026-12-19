@@ -149,10 +149,9 @@ with sync_playwright() as p:
 
     # 9. dugmad "Pitaj" nose izabranu varijantu
     pg.goto(URL + "#granap"); pg.reload(); pg.click('[data-tab="njega"]')
-    mc = pg.locator('.card[data-id="x-macerat"]')
-    mc.locator("[data-variant]").select_option("Jorgovan")
-    href = urllib.parse.unquote(mc.locator("a.add").get_attribute("href"))
-    check("„Pitaj” za macerat šalje izabranu biljku", "Macerat po izboru (Jorgovan)" in href, href[-60:])
+    mc = pg.locator('.card[data-id="macerat-po-mjeri"]')
+    mc.locator("[data-variant]").select_option("Lavanda i kamilica"); mc.locator("[data-size]").select_option("1")
+    check("Macerat po mjeri: 10 ml roll-on košta 5 KM", mc.locator("[data-price]").inner_text() == "5 KM", mc.locator("[data-price]").inner_text())
 
     # 9b. pomoćnica i izgled
     pg.goto(URL + "#pocetna"); pg.wait_for_timeout(150)
@@ -175,6 +174,14 @@ with sync_playwright() as p:
     pg.fill("#helperQ", "imam 25 maraka ali hoću više proizvoda"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
     first = pg.eval_on_selector_all("#helperOut .idea", "e => e.length ? [e[0].querySelector('h4').textContent, e[0].querySelectorAll('li').length, parseInt(e[0].querySelector('.tot').textContent)] : []")
     check("'Više proizvoda za 25 KM' daje najviše stvari u budžetu", first and first[0].startswith("Što više") and first[1] >= 5 and first[2] <= 25, str(first))
+    pg.fill("#helperQ", "češalj za kosu"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
+    check("Za kosu pita kakva je kosa", pg.locator('#helperOut [data-more="perut, osjetljivo vlasište"]').count() == 1)
+    pg.locator('#helperOut [data-more="perut, osjetljivo vlasište"]').click(); pg.wait_for_timeout(150)
+    hv = pg.eval_on_selector_all('#helperOut .card[data-id="kosa-cesalj"] [data-variant]', "e => e.map(x => x.value)")
+    check("Za perut predlaže Nježno vlasište u češlju", hv and hv[0].startswith("Nježno vlasište"), str(hv))
+    pg.fill("#helperQ", "ulje za masažu, bole me leđa"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
+    mv = pg.eval_on_selector_all('#helperOut .card[data-id="macerat-po-mjeri"] [data-variant]', "e => e.map(x => x.value)")
+    check("Za leđa predlaže kantarion i ružmarin", mv == ["Kantarion i ružmarin"], str(mv))
     pg.fill("#helperQ", "piling"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
     check("Uz piling nudi washcloth", "Washcloth" in (pg.inner_text("#helperOut .pair") if pg.locator("#helperOut .pair").count() else ""))
     pg.fill("#helperQ", "slike"); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)

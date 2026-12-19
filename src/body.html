@@ -744,9 +744,9 @@ const LINES = [
   {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"},
   {key:"nura", name:"Nura", text:"Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice, ručno i od vune.", on:true, page:"nura", badge:"posebna stranica"}
 ];
-const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
+const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["njega","Za kosu"], macerates:["njega","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
-  njega:["Pilinzi","Balzami","Bathbombs","Macerati","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
+  njega:["Pilinzi","Balzami","Bathbombs","Macerati","Za kosu","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
   iznutra:["Čajevi i saune","Voće","Med i pčelinji proizvodi","Iz bašte i voćnjaka"],
   kreativno:["Slike i čestitke","Oslikano posuđe","Drvene daske","Cekeri i šivene kese"],
@@ -754,6 +754,7 @@ const GROUPS = {
 };
 const HERBS = ["neven","kamilica","menta","veren","kantarion","jorgovan","ružmarin","žalfija","lavanda","čuber","narandža","limun"];
 const SASTAV = {
+  "Za kosu":"Macerat izabranih biljaka u maslinovom ulju (40 dana), ricinusovo ulje gdje piše i vitamin E. Bez ičega životinjskog.",
   "Pilinzi":"Krupna morska so, Epsom so, šećer, mljevena riža, ulje kokosa, badema i ricinusa, macerat ljekovitog bilja, sušeno bilje i eterična ulja varijante.",
   "Balzami":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak; umućeni balzam još i eterično ulje vanilije.",
   "Melemi i losioni":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak. Bez mirisa i eteričnih ulja.",
@@ -765,6 +766,7 @@ const SASTAV = {
   "Čvrsti parfemi":"Macerat kamilice, shea butter, kokosov maslac, pravi pčelinji vosak i eterična ulja varijante."
 };
 const USE = {
+  "Za kosu":"Ulje sipaš u češalj i nanosiš dok se češljaš, na vlasište i dužine; ostavi pola sata ili preko noći, pa operi kosu. Ako ne stane sve u češalj, ostatak stiže u bočici.",
   "Kuglice za stopala":"Jedna kuglica, jedna nožica. Preliti vrelom vodom i ostaviti 3 do 5 minuta da se bilje otvori, pa potopiti stopala kad voda dođe do temperature koja ti prija.",
   "Soli za stopala":"Kašičicom u lavor, preliti vrelom vodom i ostaviti 3 do 5 minuta da se bilje otvori, pa potopiti stopala kad voda dođe do temperature koja ti prija.",
   "Bathbombs":"Ulja ostaju na koži i na kadi, pa je kada klizava.",
@@ -772,6 +774,7 @@ const USE = {
   "Za djecu":"U svakoj patkici krije se figurica patkice koja svijetli u mraku. Figurica nije za djecu mlađu od 3 godine; kupanje uz nadzor odrasle osobe."
 };
 const NOTES = {
+  "Za kosu":"Češalj s aplikatorom i macerat po tvojoj kosi. Opiši kosu u pomoćnici (dugme Pitaj) i predložiću mješavinu biljaka. Opisi biljaka su po njihovoj tradicionalnoj upotrebi, nisu obećanje liječenja.",
   "Čvrsti parfemi":"Čvrsti parfemi i melemi s dodatkom eteričnih ulja, na istoj osnovi kao Guz-i-lica. Siva limenka je čvrsti parfem, narandžasta topli melem, zelena hladni. Dobre kombinacije za parfem: lavanda i vanila, narandža i pačuli, sandalovina i vanila, ružmarin i limun, jasmin i narandža, pepermint i lavanda, cedar i bergamot. Napiši u napomeni ako želiš svoju kombinaciju.",
   "Pletivo":"Šalove, priglavke, čarape, kape i rukavice plete moja mama, ručno i od vune. Svaki komad je jedan; boju i veličinu dogovaramo u poruci.",
   "Nura × Bossonoga":"Zajednički proizvodi Nure i Bossonoge, za ritual njege od glave do pete.",
@@ -785,7 +788,6 @@ const NOTES = {
   "Voće":"Autohtone sorte iz obnovljenog starog voćnjaka. Zaleđeno voće samo uz lično preuzimanje."
 };
 const EXTRA = [
-  {id:"x-macerat", line:"njega", group:"Macerati", kind:"ask", art:"bottle", name:"Macerat po izboru", variants:HERBS.map(h => h[0].toUpperCase() + h.slice(1)), desc:"Jedna biljka u maslinovom ulju. Izaberi biljku, pa se javi za količinu."},
   {id:"x-jorgovan", line:"njega", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
   {id:"x-losion", line:"njega", group:"Melemi i losioni", kind:"soon", art:"bottle", name:"Losion za tijelo", desc:"Losion od macerata i kokosovog ulja."},
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
@@ -1448,7 +1450,7 @@ const NEEDS = {
 };
 const GROUP_TYPE = {"Pilinzi":"piling","Balzami":"balzam","Bathbombs":"bathbomb","Za djecu":"djeca","Kuglice za stopala":"stopala","Soli za stopala":"stopala",
   "Macerati":"macerat","Čvrsti parfemi":"parfem","Cekeri i šivene kese":"ceker","Pletivo":"pletivo","Nura × Bossonoga":"pletivo","Oslikano posuđe":"posudje","Drvene daske":"posudje","Slike i čestitke":"slika",
-  "Čajevi i saune":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Ulja i šimeri":"macerat"};
+  "Čajevi i saune":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Za kosu":"kosa","Ulja i šimeri":"macerat"};
 const WHO_TYPES = {zena:["piling","bathbomb","balzam","ceker","macerat"], muskarac:["parfem","stopala","piling","balzam"]};
 const typeOf = p => { const t = new Set([GROUP_TYPE[p.group]]); if (p.group === "Za djecu") t.add("bathbomb"); if (/čestitk/i.test(p.name)) t.add("cestitka"); return t; };
 const scentHit = (p, scents) => {
@@ -1574,11 +1576,52 @@ function addSet(items){
 }
 let lastSets = [], lastQ = "", lastPair = null;
 const PAIR = {piling:"acc-washcloth", balzam:"guzilica-40g", stopala:"refill-100g", bathbomb:"foot-single", parfem:"acc-mini-ceger", djeca:"kids-duckbomb-pack"};
+const HAIRMIX = [
+  {v:"Šumska snaga (ružmarin, kopriva i ricinus)", re:/rijetk|tank|opad|slab|krhk|lomi/, d:"Ružmarin i kopriva se tradicionalno koriste u njezi vlasišta, a ricinus daje kosi težinu i sjaj."},
+  {v:"Tamni sjaj (korijen čička, list oraha i lavanda)", re:/tamn|sjaj|mat\b|bez sjaja|crn/, d:"Čičak i orah se tradicionalno koriste za sjaj tamne kose. List oraha može blago zatamniti svijetlu i sijedu kosu."},
+  {v:"Nježno vlasište (neven, kamilica i menta)", re:/perut|osjetljiv|svrb|ljusk|suho vlasist|crven/, d:"Neven i kamilica su poznati kao nježne biljke za osjetljivu kožu, a menta osvježava vlasište."},
+  {v:"Lagano i svježe (ružmarin, menta i žalfija)", re:/masn|masti|brzo se mast/, d:"Lagana mješavina za kosu koja se brzo masti: nanosi se malo, samo na vlasište."},
+  {v:"Za suhu kosu (kamilica, neven i ricinus)", re:/suh|ispucal|vrhov|kovrdz|gust|farban|bojen/, d:"Kamilica i neven u ulju, uz ricinus, za suhe dužine i vrhove."}
+];
+const MASSAGE = [
+  {v:"Kantarion i ružmarin", re:/bol|ledj|vrat|misic|ukocen|napet|umor|sport|trening|zglob|krst/, d:"Kantarionovo ulje se tradicionalno koristi za masažu umornih leđa, vrata i mišića, a ružmarin pri masaži daje osjećaj topline. Poslije nanošenja ne izlaži kožu suncu."},
+  {v:"Lavanda i kamilica", re:/opust|relaks|stres|\bsan\b|spavan|nemir|vecer/, d:"Lavanda i kamilica se tradicionalno koriste za opuštanje, pa su dobre za večernju masažu prije spavanja."},
+  {v:"Neven i kamilica", re:/osjetljiv|suh|njezn|crven/, d:"Neven i kamilica za nježnu masažu osjetljive i suhe kože."}
+];
+function showCards(ids, variant){
+  return ids.map(id => products.find(x => x.id === id)).filter(Boolean).map(p => card(p)).join("");
+}
+function pickVariant(variant){
+  helperOut.querySelectorAll(".card [data-variant]").forEach(c => { if ([...c.options].some(o => o.value === variant)) { c.value = variant; c.dispatchEvent(new Event("change", {bubbles: true})); } });
+}
+function hairAnswer(u, q){
+  lastQ = q;
+  const hit = HAIRMIX.filter(m => m.re.test(u.f));
+  if (!hit.length) {
+    helperOut.innerHTML = `<p class="say">Kakva je tvoja kosa? Izaberi šta najviše odgovara, pa ti predložim mješavinu biljaka za češalj.</p><div class="hchips follow">${["suha kosa","masna kosa","rijetka kosa, opada","perut, osjetljivo vlasište","tamna kosa bez sjaja"].map(m => `<button type="button" data-more="${esc(m)}">${esc(m)}</button>`).join("")}</div><div class="grid hgrid">${showCards(["kosa-cesalj","macerat-po-mjeri"])}</div>`;
+    return;
+  }
+  const m = hit[0];
+  helperOut.innerHTML = `<p class="say">Za tebe bih uzela <b>${esc(m.v)}</b>. ${esc(m.d)} Opis je po tradicionalnoj upotrebi biljaka, nije obećanje liječenja. Izaberi koliko ulja hoćeš i dodaj u korpu.</p>${hit.length > 1 ? `<p class="say ask2">Može i: ${hit.slice(1).map(x => esc(x.v)).join("; ")}.</p>` : ""}<div class="grid hgrid">${showCards(["kosa-cesalj","macerat-po-mjeri"])}</div>`;
+  pickVariant(m.v);
+}
+function massageAnswer(u, q){
+  lastQ = q;
+  const m = MASSAGE.find(x => x.re.test(u.f));
+  if (!m) {
+    helperOut.innerHTML = `<p class="say">Za šta ti treba ulje za masažu?</p><div class="hchips follow">${["umorna leđa i vrat","opuštanje prije spavanja","osjetljiva, suha koža"].map(x => `<button type="button" data-more="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+    return;
+  }
+  helperOut.innerHTML = `<p class="say">Predlažem macerat <b>${esc(m.v)}</b>. ${esc(m.d)} Opis je po tradicionalnoj upotrebi biljaka, nije lijek ni zamjena za ljekara.</p><div class="grid hgrid">${showCards(["macerat-po-mjeri"])}</div>`;
+  pickVariant(m.v);
+}
 function answer(q){
   q = q.trim().slice(0, 120);
   $("helperQ").value = q;
   if (!q) { helperOut.innerHTML = `<p class="say">Napiši šta tražiš: za koga je, koji miris voli, za koju priliku. Npr. <i>poklon za rođendan, žena, ruža</i>.</p>`; return; }
   const u = understand(q);
+  if (/\bkos[aeiu]\b|kosom|vlasist|cesalj|cesljic|perut|opadanj|za kosu/.test(u.f)) { hairAnswer(u, q); return; }
+  if (/masaz|masir|bolov|\bbol\b|boli me|ledj|misic|zglob|ukocen/.test(u.f)) { massageAnswer(u, q); return; }
   if (/imanj|gradnj|izgradnj|\bkuc[aeiu]|stanj|napred|obnov/.test(u.f) && !u.types.length) {
     const now = STANJE.filter(x => x.s === "utoku").map(x => x.t.toLowerCase()).join(" i ");
     helperOut.innerHTML = `<p class="say">Na imanju je trenutno u toku: ${esc(now)}. Urađeno je ${stDone} od ${STANJE.length} koraka. Cijeli dnevnik obnove i gradnje je na <a href="#stanje" data-close>stranici Imanje</a>, a video na Instagramu <a href="https://www.instagram.com/myjmej" target="_blank" rel="noopener">@myjmej</a>.</p>`;
@@ -1644,7 +1687,7 @@ helperOut.addEventListener("click", e => {
   addSet(lastSets[+b.dataset.set].items);
   b.textContent = "Dodano u korpu"; setTimeout(() => { b.textContent = "Dodaj set u korpu"; }, 1600);
 });
-const CHIPS = ["kako napreduje imanje", "poklon za rođendan, žena, ruža", "nešto za umorne noge", "piling", "poklon za muškarca", "usvoji stablo", "radionice za djecu", "pletivo"];
+const CHIPS = ["ulje za kosu", "ulje za masažu", "kako napreduje imanje", "poklon za rođendan, žena, ruža", "nešto za umorne noge", "piling", "poklon za muškarca", "usvoji stablo", "radionice za djecu", "pletivo"];
 $("helperChips").innerHTML = CHIPS.map(c => `<button type="button">${esc(c)}</button>`).join("");
 $("helperChips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) answer(b.textContent); });
 function openHelper(o, q){
