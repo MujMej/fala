@@ -423,6 +423,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pdetail .warn dd{color:var(--ink)} .pdetail .warn dt{color:var(--visnja)}
 .adopt,.pgal{min-width:0;grid-template-columns:minmax(0,1fr);border:1px dashed var(--line);background:var(--paper);padding:18px 20px;display:grid;gap:10px}
 .adopt h3,.pgal h3{font-size:1.3rem}
+.usvoji{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}@media (max-width:820px){.usvoji{grid-template-columns:minmax(0,1fr)}}
 .adopt p,.pgal p{margin:0;font-size:.9rem}
 .adopt .seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
 .adopt .seg label{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.86rem;cursor:pointer;background:var(--sheet)}
@@ -610,6 +611,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3>Svaki korak, jedan video</h3>
         <p>Dolazak struje, voda, krčenje, sadnja, prve košnice i gradnja kuće u voćnjaku. Sve snimam i objavljujem.</p>
         <p><a href="https://www.instagram.com/myjmej" target="_blank" rel="noopener">Prati na Instagramu: @myjmej</a><br>Video: YouTube kanal „Fala ti”, uskoro</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="imanje" id="usvoji">
+    <div class="wrap usvoji">
+      <div class="head"><p class="eyebrow">Usvoji stablo</p><h2>Tvoje stablo u voćnjaku</h2>
+        <p class="lede">Posadiću za tebe stablo u voćnjaku na imanju, a na njemu će stajati pločica s tvojim imenom. Plaćaš samo cijenu sadnice iz rasadnika u Lamovitoj, od kojeg kupujem sve sadnice za voćnjak. Sadi se od kraja oktobra do marta.</p></div>
+      <div class="adopt" id="iu">
+        <div class="two"><label class="f">Voćka<select id="iu-vocka"></select></label>
+          <label class="f">Sorta<select id="iu-sorta"></select></label></div>
+        <fieldset class="seg" aria-label="Način">
+          <label><input type="radio" name="iu-nacin" value="beri" checked> Posadi i beri</label>
+          <label><input type="radio" name="iu-nacin" value="posadi"> Samo posadi</label></fieldset>
+        <p class="note" id="iu-opis"></p>
+        <label class="f">Ime na pločici<input type="text" id="iu-ime" maxlength="40" autocomplete="name"></label>
+        <p class="err" id="iu-err" hidden></p>
+        <a class="btn" id="iu-send" href="#" target="_blank" rel="noopener">Usvoji preko WhatsAppa</a>
+        <p class="note" id="iu-rod"></p>
+        <p class="note"><a id="iu-vise" href="#bilje">Sve o ovoj voćki u Bilju →</a></p>
       </div>
     </div>
   </section>
@@ -881,18 +902,18 @@ const LINES = [
   {key:"iznutra", name:"fala iznutra", text:"Čajevi od bilja s imanja, a uskoro i med. Višak s imanja prodajem na vrhu Granapa.", on:true, badge:"uskoro"},
   {key:"kreativno", name:"Kreativno", text:"Moje slike i čestitke, oslikano posuđe, drvene daske, šiveni cekeri i kese, i art radionice u prirodi.", on:true, page:"kreativno", badge:"posebna stranica"}
 ];
-const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["zumra","Za kosu"], macerates:["zumra","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
+const MAP = {scrubs:["njega","Pilinzi"], balms:["njega","Balzami"], melems:["njega","Melemi i losioni"], perfumes:["njega","Čvrsti parfemi"], hair:["zumra","Njega kose"], macerates:["zumra","Macerati"], bathBombs:["njega","Bathbombs"], kidsLine:["njega","Za djecu"], footBaths:["bossonoga","Kuglice za stopala"], refillBaths:["bossonoga","Soli za stopala"], accessories:["kreativno","Cekeri i šivene kese"]};
 const GROUPS = {
   njega:["Pilinzi","Balzami","Bathbombs","Čvrsti parfemi","Melemi i losioni","Ulja i šimeri","Za djecu"],
   bossonoga:["Kuglice za stopala","Soli za stopala"],
-  zumra:["Macerati","Za kosu"],
+  zumra:["Macerati","Njega kose","Radionice"],
   iznutra:["Čajevi","Med i pčelinji proizvodi"],
   kreativno:["Slike i čestitke","Oslikano posuđe","Drvene daske","Cekeri i šivene kese"],
   nura:["Pletivo","Nura × Bossonoga"]
 };
 const HERBS = ["neven","kamilica","menta","veren","kantarion","jorgovan","ružmarin","žalfija","lavanda","čuber","narandža","limun"];
 const SASTAV = {
-  "Za kosu":"Macerat izabranih biljaka u maslinovom ulju (40 dana), ricinusovo ulje gdje piše i vitamin E. Bez ičega životinjskog.",
+  "Njega kose":"Macerat izabranih biljaka u maslinovom ulju (40 dana), ricinusovo ulje gdje piše i vitamin E. Bez ičega životinjskog.",
   "Pilinzi":"Šećer, macerat bilja, kokosovo ulje i eterično ulje varijante.",
   "Balzami":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak; umućeni balzam još i eterično ulje vanilije.",
   "Melemi i losioni":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak. Bez mirisa i eteričnih ulja.",
@@ -904,7 +925,7 @@ const SASTAV = {
   "Čvrsti parfemi":"Macerat kamilice, shea butter, kokosov maslac, pravi pčelinji vosak i eterična ulja varijante."
 };
 const USE = {
-  "Za kosu":"Ulje sipaš u češalj i nanosiš dok se češljaš, na vlasište i dužine; ostavi pola sata ili preko noći, pa operi kosu. Ako ne stane sve u češalj, ostatak stiže u bočici.",
+  "Njega kose":"Ulje sipaš u češalj i nanosiš dok se češljaš, na vlasište i dužine; ostavi pola sata ili preko noći, pa operi kosu. Ako ne stane sve u češalj, ostatak stiže u bočici.",
   "Kuglice za stopala":"Jedna kuglica, jedna nožica. Preliti vrelom vodom i ostaviti 3 do 5 minuta da se bilje otvori, pa potopiti stopala kad voda dođe do temperature koja ti prija.",
   "Soli za stopala":"Kašičicom u lavor, preliti vrelom vodom i ostaviti 3 do 5 minuta da se bilje otvori, pa potopiti stopala kad voda dođe do temperature koja ti prija.",
   "Bathbombs":"Ulja ostaju na koži i na kadi, pa je kada klizava.",
@@ -912,7 +933,7 @@ const USE = {
   "Za djecu":"U svakoj patkici krije se figurica patkice koja svijetli u mraku. Figurica nije za djecu mlađu od 3 godine; kupanje uz nadzor odrasle osobe."
 };
 const NOTES = {
-  "Za kosu":"Češalj s aplikatorom i macerat po tvojoj kosi. Opiši kosu u pomoćnici (dugme Pitaj) i predložiću mješavinu biljaka. Opisi biljaka su po njihovoj tradicionalnoj upotrebi, nisu obećanje liječenja.",
+  "Njega kose":"Češalj s aplikatorom i macerat po tvojoj kosi. Opiši kosu u pomoćnici (dugme Pitaj) i predložiću mješavinu biljaka. Opisi biljaka su po njihovoj tradicionalnoj upotrebi, nisu obećanje liječenja.",
   "Čvrsti parfemi":"Čvrsti parfemi i melemi s dodatkom eteričnih ulja, na istoj osnovi kao Guz-i-lica. Siva limenka je čvrsti parfem, narandžasta topli melem, zelena hladni. Dobre kombinacije za parfem: lavanda i vanila, narandža i pačuli, sandalovina i vanila, ružmarin i limun, jasmin i narandža, pepermint i lavanda, cedar i bergamot. Napiši u napomeni ako želiš svoju kombinaciju.",
   "Pletivo":"Šalove, priglavke, čarape, kape i rukavice plete moja mama, ručno i od vune. Svaki komad je jedan; boju i veličinu dogovaramo u poruci.",
   "Nura × Bossonoga":"Zajednički proizvodi Nure i Bossonoge, za ritual njege od glave do pete.",
@@ -926,6 +947,10 @@ const NOTES = {
   "Voće":"Autohtone sorte iz obnovljenog starog voćnjaka. Zaleđeno voće samo uz lično preuzimanje."
 };
 const EXTRA = [
+  {id:"z-kapa", line:"zumra", group:"Njega kose", kind:"soon", art:"hat", name:"Noćna kapa", desc:"Satenska kapa za spavanje, ručno oslikana tehnikom batika."},
+  {id:"z-gumica", line:"zumra", group:"Njega kose", kind:"soon", art:"pouch", name:"Satenska gumica", desc:"Mekana satenska gumica za kosu, ručno oslikana tehnikom batika."},
+  {id:"z-marama", line:"zumra", group:"Njega kose", kind:"soon", art:"scarf", name:"Svilene marame", desc:"Svilena marama za kosu, ručno bojena tehnikom batika. Svaka je jedinstvena."},
+  {id:"z-batik", line:"zumra", group:"Radionice", kind:"ask", art:"easel", name:"Radionica batika na svili", desc:"Bojimo i slikamo po svili tehnikom batika, a svako nosi kući svoju mahramu. Termin i cijena po dogovoru."},
   {id:"x-jorgovan", line:"zumra", group:"Macerati", kind:"soon", art:"bottle", name:"Jorgovan, posebna linija", desc:"Macerati od jorgovana s imanja, čim stabla procvjetaju."},
   {id:"x-losion", line:"njega", group:"Melemi i losioni", kind:"soon", art:"bottle", name:"Losion za tijelo", desc:"Losion od macerata i kokosovog ulja."},
   {id:"x-ulje-kupka", line:"njega", group:"Ulja i šimeri", kind:"soon", art:"bottle", name:"Ulje za kupanje", desc:"Macerat i biljna ulja za kadu."},
@@ -1570,6 +1595,20 @@ const plantBy = k => PLANTS.find(x => x.k === k);
 $("herbs").innerHTML = PLANTS.map(x => `<button class="plant" type="button" data-plant="${x.k}"><img class="bg" src="images/bilje/${x.k}.svg" alt="" loading="lazy" width="400" height="520"><h3>${esc(x.n)}</h3><span class="lat">${esc(x.lat)}</span><p>${esc(x.t)}</p><span class="use">${esc(x.u)}</span><span class="more">Sve o biljci →</span></button>`).join("");
 $("herbs").addEventListener("click", e => { const b = e.target.closest("[data-plant]"); if (b) location.hash = "biljka-" + b.dataset.plant; });
 const PLANT_ROWS = [["izgled","Izgled i prepoznavanje"],["sadnja","Sadnja"],["uzgoj","Uzgoj i njega"],["berba","Berba"],["prerada","Prerada i u fala"],["tradicija","Tradicija"],["oprez","Oprez"]];
+
+(function(){
+  const V = PLANTS.filter(x => x.sorte), vs = $("iu-vocka"); if (!vs) return;
+  vs.innerHTML = V.map(x => `<option value="${x.k}">${esc(x.n)}</option>`).join("");
+  const nac = () => (document.querySelector('input[name="iu-nacin"]:checked') || {}).value || "beri";
+  const fillSorte = () => { const x = plantBy(vs.value); $("iu-sorta").innerHTML = x.sorte.map(v => `<option>${esc(v)}</option>`).join(""); $("iu-rod").textContent = x.rod || ""; $("iu-vise").href = "#biljka-" + x.k; };
+  const upd = () => { const x = plantBy(vs.value);
+    $("iu-opis").textContent = nac() === "posadi" ? "Stablo je tvoj poklon imanju i pčelama, a pločica s tvojim imenom ostaje na njemu." : "Kad stablo rodi, dolaziš i slobodno bereš svoj dio roda. Koliki je taj dio, dogovaramo u poruci.";
+    $("iu-send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(["Zdravo! Želim usvojiti stablo na imanju.", "Voćka: " + x.n + " (" + $("iu-sorta").value + ")", "Način: " + (nac() === "beri" ? "posadi i beri" : "samo posadi"), "Ime na pločici: " + $("iu-ime").value.trim()].join("\n")); };
+  vs.addEventListener("change", () => { fillSorte(); upd(); });
+  $("iu").addEventListener("input", upd); $("iu").addEventListener("change", upd);
+  $("iu-send").addEventListener("click", e => { const miss = !$("iu-ime").value.trim() ? "Upiši ime koje ide na pločicu." : ""; $("iu-err").hidden = !miss; $("iu-err").textContent = miss; if (miss) e.preventDefault(); });
+  fillSorte(); upd();
+})();
 function adoptMsg(x){
   const nacin = (document.querySelector('input[name="ad-nacin"]:checked') || {}).value || "beri";
   return ["Zdravo! Želim usvojiti stablo na imanju.", "Voćka: " + x.n + " (" + $("ad-sorta").value + ")",
@@ -1724,7 +1763,7 @@ const NEEDS = {
 };
 const GROUP_TYPE = {"Pilinzi":"piling","Balzami":"balzam","Bathbombs":"bathbomb","Za djecu":"djeca","Kuglice za stopala":"stopala","Soli za stopala":"stopala",
   "Macerati":"macerat","Čvrsti parfemi":"parfem","Cekeri i šivene kese":"ceker","Pletivo":"pletivo","Nura × Bossonoga":"pletivo","Oslikano posuđe":"posudje","Drvene daske":"posudje","Slike i čestitke":"slika",
-  "Čajevi":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Za kosu":"kosa","Ulja i šimeri":"macerat"};
+  "Čajevi":"caj","Med i pčelinji proizvodi":"med","Voće":"voce","Melemi i losioni":"balzam","Njega kose":"kosa","Ulja i šimeri":"macerat"};
 const WHO_TYPES = {zena:["piling","bathbomb","balzam","ceker","macerat"], muskarac:["parfem","stopala","piling","balzam"]};
 const typeOf = p => { const t = new Set([GROUP_TYPE[p.group]]); if (p.group === "Za djecu") t.add("bathbomb"); if (/čestitk/i.test(p.name)) t.add("cestitka"); return t; };
 const scentHit = (p, scents) => {
@@ -1903,7 +1942,7 @@ function answer(q){
   }
   let say = [];
   if (/usvoj|posadi|sadnic|moje stablo|svoje stablo|\bstabl/.test(u.f)) {
-    helperOut.innerHTML = `<p class="say">Možeš usvojiti stablo u voćnjaku: posadim ga za tebe, na njemu stoji pločica s tvojim imenom, a plaćaš samo cijenu sadnice iz rasadnika u Lamovitoj. Izaberi voćku: ${PLANTS.filter(x => x.sorte).map(x => `<a href="#biljka-${x.k}" data-close>${esc(x.n.toLowerCase())}</a>`).join(", ")}.</p>`;
+    helperOut.innerHTML = `<p class="say">Možeš usvojiti stablo u voćnjaku: posadim ga za tebe, na njemu stoji pločica s tvojim imenom, a plaćaš samo cijenu sadnice iz rasadnika u Lamovitoj. <a href="#usvoji" data-close>Usvoji stablo na Imanju →</a></p>`;
     return;
   }
   if (/visak|viska|akcij|na kilo|\bkg\b|\bluk\b/.test(u.f)) {

@@ -85,10 +85,16 @@ with sync_playwright() as p:
     groups = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
     check("fala izvana ima pilinge, balzame, bathbombs i parfeme",
           all(g in groups for g in ["Pilinzi", "Balzami", "Bathbombs", "Čvrsti parfemi"]), str(groups))
-    check("fala izvana obuhvata i Zumru i Bossonogu", all(g in groups for g in ["Macerati", "Za kosu", "Kuglice za stopala"]), str(groups))
+    check("fala izvana obuhvata i Zumru i Bossonogu", all(g in groups for g in ["Macerati", "Njega kose", "Kuglice za stopala"]), str(groups))
+    pg.goto(URL + "#imanje"); pg.wait_for_timeout(300)
+    check("Usvoji stablo je na Imanju", pg.locator("#usvoji").is_visible() and pg.locator("#iu-vocka option").count() >= 5)
+    pg.fill("#iu-ime", "Test"); pg.wait_for_timeout(100)
+    check("Usvoji stablo šalje voćku i ime", "Ime%20na%20plo%C4%8Dici%3A%20Test" in pg.get_attribute("#iu-send", "href"))
+    pg.goto(URL + "#granap"); pg.wait_for_timeout(300)
+    pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     pg.click('[data-tab="zumra"]'); pg.wait_for_timeout(200)
     gz = pg.eval_on_selector_all("#grid .gh h4", "e => e.map(x => x.textContent)")
-    check("Zumra je posebna linija s maceratima i kosom", gz == ["Macerati", "Za kosu"], str(gz))
+    check("Zumra je posebna linija s maceratima, kosom i radionicama", gz == ["Macerati", "Njega kose", "Radionice"], str(gz))
     pg.click('[data-tab="njega"]'); pg.wait_for_timeout(200)
     check("Nema komercijalnog pilinga ni 'po mom receptu'", pg.locator('.card[data-id="scrub-commercial"]').count() == 0
           and "po mom receptu" not in pg.content())
@@ -199,7 +205,7 @@ with sync_playwright() as p:
         pg.fill("#helperQ", q); pg.press("#helperQ", "Enter"); pg.wait_for_timeout(150)
         return pg.inner_html("#helperOut .say")
     check("Pomoćnica: usvoji stablo, radionice, pletivo, višak, biljka",
-          'href="#biljka-visnja"' in say("usvoji stablo") and 'href="#radionice"' in say("radionice za djecu")
+          'href="#usvoji"' in say("usvoji stablo") and 'href="#radionice"' in say("radionice za djecu")
           and 'href="#nura"' in say("pletene priglavke") and "nema viška" in say("ima li viška luka")
           and 'href="#biljka-kantarion"' in say("kantarion"))
     pg.keyboard.press("Escape")
