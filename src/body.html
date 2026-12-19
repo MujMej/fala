@@ -217,8 +217,11 @@ a.add{text-decoration:none;display:inline-block}
 .hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
 .btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink);justify-content:center}
 .line .parent{font-size:.72rem;letter-spacing:.08em;color:var(--sage);margin-bottom:-4px}
-.sta{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px}.sta .head{grid-column:1/-1;margin-bottom:8px}.sta-txt p{margin:0 0 12px;max-width:62ch}.sta-list h3{margin-bottom:10px}.sta-list ul{margin:0;padding-left:1.1em;display:grid;gap:8px}.sta-list ul ul{margin-top:6px;gap:4px}
-@media (max-width:820px){.sta{grid-template-columns:minmax(0,1fr)}}
+.sta{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}.sta>.eyebrow,.sta .ba-nap{grid-column:1/-1;margin:0}
+.sta-q h2{margin:0 0 14px}.sta-q p{margin:0 0 12px;max-width:62ch}.sta-q ul{margin:0;padding-left:1.1em;display:grid;gap:8px}.sta-q ul ul{margin-top:6px;gap:4px}
+.ba{font-family:var(--hand);color:var(--visnja);font-size:1.15em;font-weight:400;white-space:nowrap;letter-spacing:0}
+.ba-nap{font-size:.9rem;color:var(--muted)}.ba-nap .ba{font-size:1.4em;margin-right:.1em}
+@media (max-width:820px){.sta{grid-template-columns:minmax(0,1fr)}.sta-q:first-of-type{grid-row:auto}}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
 .soonbox ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
@@ -498,12 +501,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section id="sta-je" data-page="pocetna">
     <div class="wrap sta">
-      <div class="head"><p class="eyebrow">O projektu</p><h2>Šta je fala.ba?</h2></div>
-      <div class="sta-txt">
+      <p class="eyebrow">O projektu</p>
+      <div class="sta-q">
+        <h2>Šta je fala<span class="ba">, ba</span>?</h2>
         <p><b>fala.ba je virtuelni granap:</b> katalog proizvoda i usluga s imanja i iz moje radionice, s narudžbom preko WhatsAppa. Pravim sve ručno, u malim serijama.</p>
         <p>Više od prodavnice, fala.ba je <b>projekat u razvoju</b>. Cilj je da se na imanju u Aleksićima, malom pitomom selu 30 minuta vožnje od Banje Luke, izgradi dom, radionica i mali edukativni centar: mjesto gdje se bilje uzgaja, prerađuje i dijeli kroz proizvode, radionice i znanje. Sajt služi da projekat bude vidljiv i da mu se pridruže ljudi, partneri, donatori i fondovi koji podržavaju ruralni razvoj, žensko preduzetništvo i očuvanje tradicije.</p>
-        <p><b>Ko stoji iza:</b> Mejra (mujmej).</p>
       </div>
+      <p class="ba-nap"><span class="ba">ba</span> je bosanska uzrečica, kao <i>bre</i> u Srbiji. Rod joj je s <i>bona</i>, <i>bolan</i>, <i>bola</i>, <i>brate</i>, <i>buraz</i> i <i>druže</i>.</p>
     </div>
   </section>
 
