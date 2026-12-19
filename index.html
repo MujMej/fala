@@ -375,9 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#granap">Granap</a>
       <a href="#bilje">Bilje</a>
       <a href="#kreativno">Kreativno</a>
-      <a href="#nura">Nura</a>
       <a href="#imanje">Imanje</a>
-      <a href="#saradnja">Saradnja</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="hbtns">
@@ -523,6 +521,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section data-page="imanje" id="saradnja-link">
+    <div class="wrap">
+      <div class="channel"><span class="state">saradnja</span><h3>Saradnja</h3><p>Pokloni za firme, hotele, apartmane i slavlja, za fizička i pravna lica. Imanje je otvoreno i za partnere, donatore i fondove.</p><a class="btn ghost" href="#saradnja">Otvori saradnju</a></div>
+    </div>
+  </section>
+
 
   <section id="bilje" data-page="bilje" class="pagehead">
     <div class="wrap">
@@ -588,6 +592,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="lede">Ručno slikane čestitke, oslikane šolje i tanjiri, drvene daske, šiveni cekeri i kese, i art radionice u prirodi. Originalne slike su na mujmej.art, mamino pletivo ima svoju stranicu <a href="#nura">Nura</a>, a život na imanju pratiš na @myjmej.</p>
       </div>
       <div class="channels">
+        <div class="channel"><span class="state">pletivo</span><h3>Nura</h3><p>Mamino pletivo: priglavke, čarape, kape, šalovi i rukavice. Dio je i Granapa, u fala izvana.</p><a class="btn ghost" href="#nura">Otvori Nuru</a></div>
         <div class="channel"><span class="state">slike</span><h3>mujmej.art</h3><p>Galerija mojih slika i narudžbe slika po mjeri.</p><a class="btn ghost" href="https://mujmej.art" target="_blank" rel="noopener">Otvori galeriju</a></div>
         <div class="channel"><span class="state">slike</span><h3>Instagram @mujmej</h3><p>Nove slike i rad u ateljeu.</p><a class="btn ghost" href="https://www.instagram.com/mujmej" target="_blank" rel="noopener">Prati @mujmej</a></div>
         <div class="channel"><span class="state">imanje</span><h3>Instagram @myjmej</h3><p>Kreativni rad na imanju: radionice, biljke, sezona u voćnjaku.</p><a class="btn ghost" href="https://www.instagram.com/myjmej" target="_blank" rel="noopener">Prati @myjmej</a></div>
@@ -1112,7 +1117,8 @@ function route(){
     page = holder ? holder.dataset.page : "pocetna";
   }
   document.querySelectorAll("[data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
-  document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const navPage = {nura:"kreativno", saradnja:"imanje"}[page] || page;
+  document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + navPage) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);

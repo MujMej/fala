@@ -62,7 +62,10 @@ with sync_playwright() as p:
           "Art radionice na imanju" in kt and "Škola slikanja" not in pg.content() and "turšij" in kt
           and pg.locator('#grid-kreativno .card[data-id="x-daska"]').count() == 1 and pg.locator('#grid-kreativno .card[data-id="x-kesa"]').count() == 1
           and pg.locator('#grid-kreativno .card[data-id="x-priglavke"]').count() == 0)
-    pg.click('nav a[href="#saradnja"]'); pg.wait_for_timeout(200)
+    pg.goto(URL + "#imanje"); pg.wait_for_timeout(150)
+    check("Meni: Granap, Bilje, Kreativno, Imanje (bez Nure i Saradnje)", pg.locator('nav a[href="#nura"]').count() == 0 and pg.locator('nav a[href="#saradnja"]').count() == 0)
+    pg.click('#saradnja-link a[href="#saradnja"]'); pg.wait_for_timeout(200)
+    check("Saradnja je pod Imanjem", pg.get_attribute('nav a[href="#imanje"]', "aria-current") == "page")
     check("Saradnja: slavlja umjesto krštenja", "krštenj" not in pg.content().lower() and "slavlja" in pg.inner_text("#saradnja"))
     check("Saradnja nema apoteke i ima fizička i pravna lica", "potek" not in pg.inner_text("#saradnja").lower() and "fizička lica" in pg.inner_text("#saradnja").lower() and "pravna lica" in pg.inner_text("#saradnja").lower())
     pg.locator("#b-send").click(no_wait_after=True); pg.wait_for_timeout(150)
@@ -238,7 +241,8 @@ with sync_playwright() as p:
     pg.goto(URL + "#imanje"); pg.wait_for_timeout(150)
     check("Imanje ima dnevnik gradnje sa statusima", pg.locator("#stanjeLog li").count() >= 6 and pg.locator("#stanjeLog .tag.gotovo").count() >= 1)
     pg.goto(URL + "#kreativno"); pg.wait_for_timeout(300)
-    pg.click('nav a[href="#nura"]'); pg.wait_for_timeout(250)
+    pg.click('#kreativno .channel a[href="#nura"]'); pg.wait_for_timeout(250)
+    check("Nura je pod Kreativno", pg.get_attribute('nav a[href="#kreativno"]', "aria-current") == "page")
     photos = pg.locator('#grid-nura .card[data-id="x-priglavke"] img, #grid-nura .card[data-id="x-carape"] img').count()
     check("Nura: posebna stranica, pletivo s ilustracijama", pg.is_visible("#nura") and photos == 0 and pg.locator('#grid-nura .card[data-id="x-priglavke"]').count() == 1)
     check("Nura: washcloth je Nura × Bossonoga, sekcija o mami", "Nura × Bossonoga" in pg.inner_text("#grid-nura") and pg.locator('#grid-nura .card[data-id="acc-washcloth"]').count() == 1
