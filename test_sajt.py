@@ -62,10 +62,10 @@ with sync_playwright() as p:
           "Art radionice na imanju" in kt and "Škola slikanja" not in pg.content() and "turšij" in kt
           and pg.locator('#grid-kreativno .card[data-id="x-daska"]').count() == 1 and pg.locator('#grid-kreativno .card[data-id="x-kesa"]').count() == 1
           and pg.locator('#grid-kreativno .card[data-id="x-priglavke"]').count() == 0)
-    pg.goto(URL + "#imanje"); pg.wait_for_timeout(150)
+    pg.goto(URL + "#pocetna"); pg.wait_for_timeout(150)
     check("Meni: Granap, Bilje, Kreativno, Imanje (bez Nure i Saradnje)", pg.locator('nav a[href="#nura"]').count() == 0 and pg.locator('nav a[href="#saradnja"]').count() == 0)
     pg.click('#saradnja-link a[href="#saradnja"]'); pg.wait_for_timeout(200)
-    check("Saradnja je pod Imanjem", pg.get_attribute('nav a[href="#imanje"]', "aria-current") == "page")
+    check("Saradnja se otvara s naslovne", pg.is_visible("#saradnja"))
     check("Saradnja: slavlja umjesto krštenja", "krštenj" not in pg.content().lower() and "slavlja" in pg.inner_text("#saradnja"))
     check("Saradnja nema apoteke i ima fizička i pravna lica", "potek" not in pg.inner_text("#saradnja").lower() and "fizička lica" in pg.inner_text("#saradnja").lower() and "pravna lica" in pg.inner_text("#saradnja").lower())
     pg.locator("#b-send").click(no_wait_after=True); pg.wait_for_timeout(150)

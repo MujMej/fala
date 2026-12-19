@@ -437,6 +437,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section data-page="pocetna" id="saradnja-link">
+    <div class="wrap">
+      <div class="channel"><span class="state">saradnja</span><h3>Saradnja</h3><p>Pokloni za firme, hotele, apartmane i slavlja, za fizička i pravna lica. Imanje je otvoreno i za partnere, donatore i fondove.</p><a class="btn ghost" href="#saradnja">Otvori saradnju</a></div>
+    </div>
+  </section>
+
   <section id="granap" data-page="granap" class="pagehead-wrap">
     <div class="wrap">
       <div class="head">
@@ -507,12 +513,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="lede">Ovdje bilježim šta je urađeno, šta je u toku i šta slijedi, od prve rupe za temelje do useljenja u kuću u voćnjaku. Svaki veći korak dobija i video.</p></div>
       <div class="stanje-top"><div class="meter" aria-hidden="true"><span id="stanjeBar"></span></div><span id="stanjeSum" class="note"></span></div>
       <ol class="log" id="stanjeLog"></ol>
-    </div>
-  </section>
-
-  <section data-page="imanje" id="saradnja-link">
-    <div class="wrap">
-      <div class="channel"><span class="state">saradnja</span><h3>Saradnja</h3><p>Pokloni za firme, hotele, apartmane i slavlja, za fizička i pravna lica. Imanje je otvoreno i za partnere, donatore i fondove.</p><a class="btn ghost" href="#saradnja">Otvori saradnju</a></div>
     </div>
   </section>
 
@@ -1106,7 +1106,7 @@ function route(){
     page = holder ? holder.dataset.page : "pocetna";
   }
   document.querySelectorAll("[data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
-  const navPage = {nura:"kreativno", saradnja:"imanje", kontakt:"granap"}[page] || page;
+  const navPage = {nura:"kreativno", kontakt:"granap"}[page] || page;
   document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + navPage) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
