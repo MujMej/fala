@@ -30,6 +30,7 @@ with sync_playwright() as p:
     # 1. učitavanje
     check("Stranica se učitava bez JavaScript grešaka", not errors, "; ".join(errors[:3]))
     check("Korpa je zatvorena pri učitavanju", not pg.is_visible("#drawer"))
+    check("Naslovna objašnjava šta je fala.ba", pg.is_visible("#sta-je") and "virtuelni granap" in pg.inner_text("#sta-je") and "Aleksićima" in pg.inner_text("#sta-je"))
 
     # 2. sve slike postoje
     pg.goto(URL + "#granap"); pg.wait_for_timeout(200)
