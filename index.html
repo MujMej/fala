@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>fala</title>
-<meta name="description" content="fala – ručno rađena prirodna kozmetika, bilje i plodovi sa imanja. Male serije, svaka jedinstvena.">
+<title>fala.ba · prirodna njega i bilje s imanja</title>
+<meta name="description" content="fala.ba je virtuelni granap: ručno rađena prirodna njega od bilja i macerata, čajevi i radionice s imanja u Aleksićima kod Banje Luke. Narudžba preko WhatsAppa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fala.ba/">
+<meta property="og:title" content="fala.ba · prirodna njega i bilje s imanja">
+<meta property="og:description" content="Ručno, u malim serijama: melemi, balzami, pilinzi, Zumra macerati i Bossonoga kupke. Narudžba preko WhatsAppa.">
+<meta property="og:image" content="https://fala.ba/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="bs_BA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ebe0f6">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap">
@@ -79,6 +93,8 @@ nav a[aria-current="page"]{color:var(--on-deep);text-decoration:underline;text-u
 .hero figure{margin:0;position:relative}
 .hero figure{max-width:440px;justify-self:end}
 .hero figure img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto;border-radius:2px;transform:rotate(2deg);box-shadow:0 0 0 10px var(--frame)}
+.hero figure img.paleta{aspect-ratio:auto;object-fit:contain;box-shadow:none;border-radius:0;transform:rotate(-6deg);filter:drop-shadow(0 18px 24px rgba(40,30,60,.28))}
+@media (max-width:600px){.hero h1{font-size:5.6rem;margin:10px 0 18px 8px}.hero .tag{font-size:1.35rem}.hero figure{max-width:300px;justify-self:center}}
 .hero figcaption{position:absolute;left:-18px;bottom:26px;background:var(--frame);color:#2e2a38;padding:.7em 1em;font:400 .78rem/1.4 var(--body);max-width:230px;transform:rotate(-2deg)}
 .hero figcaption b{font:italic 500 1.05rem var(--display);display:block}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:40px;padding-block:28px 48px}.hero figcaption{left:12px}}
@@ -139,7 +155,7 @@ a.add{text-decoration:none;display:inline-block}
 .hchips.follow{margin:4px 0 10px}.say.ask2{margin-bottom:4px}
 .btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink);justify-content:center}
 .line .parent{font-size:.72rem;letter-spacing:.08em;color:var(--sage);margin-bottom:-4px}
-.sta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 48px}.sta .head{grid-column:1/-1;margin-bottom:8px}.sta-txt p{margin:0 0 12px;max-width:62ch}.sta-list h3{margin-bottom:10px}.sta-list ul{margin:0;padding-left:1.1em;display:grid;gap:8px}.sta-list ul ul{margin-top:6px;gap:4px}
+.sta{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px}.sta .head{grid-column:1/-1;margin-bottom:8px}.sta-txt p{margin:0 0 12px;max-width:62ch}.sta-list h3{margin-bottom:10px}.sta-list ul{margin:0;padding-left:1.1em;display:grid;gap:8px}.sta-list ul ul{margin-top:6px;gap:4px}
 @media (max-width:820px){.sta{grid-template-columns:minmax(0,1fr)}}
 .soonbox{grid-column:1/-1;border:1px dashed var(--line);background:var(--sheet);padding:18px 20px;display:grid;gap:10px}
 .soonbox h4{margin:0;font:500 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
@@ -391,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="eyebrow">Fala tvom tijelu, iznutra i izvana</p>
       <h1>fala</h1>
       <p class="tag">Prirodna njega i plodovi s imanja, ručno i u malim serijama.</p>
-      <p>Kozmetika od macerata ljekovitog bilja, Bossonoga kupke za stopala, a od iduće sezone i čajevi, voće i med s imanja u Aleksićima.</p>
+      <p>Prirodna njega od bilja i macerata: fala izvana, Zumra i Bossonoga. Od iduće sezone i čajevi i med s imanja u Aleksićima.</p>
       <form class="ask" id="heroAsk" role="search"><input id="heroQ" type="search" aria-label="Šta tražiš?" placeholder="Šta tražiš? npr. poklon za rođendan, žena, ruža" autocomplete="off"><button class="btn" type="submit">Pitaj</button></form>
       <ul class="facts-inline"><li>Narudžba preko WhatsAppa</li><li>Pošta u BiH 8–10 KM</li><li>Plaćanje pouzećem ili iz m-bankinga</li><li>Preuzimanje u Banjoj Luci</li></ul>
       <div class="actions">
@@ -400,8 +416,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
     <figure>
-      <img src="images/radionica.webp" alt="Radionica: bilje, ulja i tegle na stolu" width="900" height="1125">
-      <figcaption><b>Biljka → macerat → ruka</b>Svaki proizvod počinje od bilja potopljenog u ulje.</figcaption>
+      <img class="paleta" src="images/paleta.webp" alt="Slikarska paleta s limenkama melema: bijela, narandžasta, zelena i zlatna" width="900" height="920">
+      <figcaption><b>Biljka → macerat → limenka</b>Svaki proizvod počinje od bilja potopljenog u ulje.</figcaption>
     </figure>
   </div></div>
 
@@ -412,17 +428,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p><b>fala.ba je virtuelni granap:</b> katalog proizvoda i usluga s imanja i iz moje radionice, s narudžbom preko WhatsAppa. Pravim sve ručno, u malim serijama.</p>
         <p>Više od prodavnice, fala.ba je <b>projekat u razvoju</b>. Cilj je da se na imanju u Aleksićima, malom pitomom selu 30 minuta vožnje od Banje Luke, izgradi dom, radionica i mali edukativni centar: mjesto gdje se bilje uzgaja, prerađuje i dijeli kroz proizvode, radionice i znanje. Sajt služi da projekat bude vidljiv i da mu se pridruže ljudi, partneri, donatori i fondovi koji podržavaju ruralni razvoj, žensko preduzetništvo i očuvanje tradicije.</p>
         <p><b>Ko stoji iza:</b> Mejra (mujmej).</p>
-      </div>
-      <div class="sta-list">
-        <h3>Šta ima na fala.ba</h3>
-        <ul>
-          <li><b>fala izvana</b>: za kožu: pilinzi, balzami, melemi, bathbombs i čvrsti parfemi. U njoj su i tri moje linije:
-            <ul><li><b>Zumra</b>: macerati za kosu, masažu i kožu</li><li><b>Bossonoga</b>: kupke za stopala</li><li><b>Nura</b>: mamino pletivo</li></ul></li>
-          <li><b>fala iznutra</b>: čajevi od bilja s imanja, uskoro med; višak s imanja</li>
-          <li><b>Kreativno</b>: slike, čestitke, oslikano posuđe, cekeri i art radionice</li>
-          <li><b>Imanje i Bilje</b>: dnevnik obnove imanja i sve o biljkama koje rastu na njemu</li>
-          <li><b>Saradnja</b>: pokloni za firme, hotele i slavlja</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -796,7 +801,7 @@ const GROUPS = {
 const HERBS = ["neven","kamilica","menta","veren","kantarion","jorgovan","ružmarin","žalfija","lavanda","čuber","narandža","limun"];
 const SASTAV = {
   "Za kosu":"Macerat izabranih biljaka u maslinovom ulju (40 dana), ricinusovo ulje gdje piše i vitamin E. Bez ičega životinjskog.",
-  "Pilinzi":"Krupna morska so, Epsom so, šećer, mljevena riža, ulje kokosa, badema i ricinusa, macerat ljekovitog bilja, sušeno bilje i eterična ulja varijante.",
+  "Pilinzi":"Šećer, macerat bilja, kokosovo ulje i eterično ulje varijante.",
   "Balzami":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak; umućeni balzam još i eterično ulje vanilije.",
   "Melemi i losioni":"Macerat kamilice, shea butter, kokosov maslac i pravi pčelinji vosak. Bez mirisa i eteričnih ulja.",
   "Bathbombs":"Soda bikarbona i limunska kiselina (2 : 1), morska so, Epsom so, mlijeko u prahu, čaj od bilja, kokosovo ulje, macerat kamilice i eterično ulje varijante.",
