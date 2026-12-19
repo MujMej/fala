@@ -210,7 +210,7 @@ with sync_playwright() as p:
     pg.goto(URL + "#prodavnica"); pg.wait_for_timeout(150)
     check("Stari link #prodavnica otvara Granap", pg.is_visible("#granap") and "Granap" in pg.inner_text("#granap h2"))
     pg.goto(URL + "#bilje"); pg.wait_for_timeout(150)
-    check("Stranica Bilje ima 19 biljaka s ilustracijom, pravila i konkurs", pg.locator("#herbs .plant img.bg").count() == 19 and pg.is_visible(".rules") and pg.is_visible("#konkursAsk"))
+    check("Stranica Bilje ima 22 biljke s ilustracijom, pravila i konkurs", pg.locator("#herbs .plant img.bg").count() == 22 and pg.is_visible(".rules") and pg.is_visible("#konkursAsk"))
     rub = pg.inner_text(".authors")
     check("Rubrike: Pčelarstvo umjesto Dnevnika imanja", "Pčelarstvo" in rub and "Dnevnik imanja" not in rub)
     pg.click('#herbs [data-plant="visnja"]'); pg.wait_for_timeout(250)

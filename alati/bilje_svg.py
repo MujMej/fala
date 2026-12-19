@@ -119,6 +119,46 @@ def sipak():
         s.ellipse(x,y,9,13,20,"#c8392e"); s.add(f'<path d="M{f(x-3)} {f(y-13)}l-3 -6M{f(x)} {f(y-13)}l0 -7M{f(x+3)} {f(y-13)}l3 -6" stroke="#3b3a2c" stroke-width="1"/>')
     s.petals(150,215,5,26,9,"#f2c6cf","#e2b23a",5)
     return s.svg("Rosa canina")
-for k,fn in [("kopriva",kopriva),("cicak",cicak),("ruzmarin",ruzmarin),("menta",menta),("hajducka",hajducka),("bokvica",bokvica),("sipak",sipak)]:
+
+def pelin():
+    s=S(); s.stem([(200,505),(200,120)],"#9aa08a",2.2)
+    for y in range(470,250,-40):
+        for side in (-1,1):
+            a=math.radians(-90+side*60); L=55
+            s.stem([(200,y),(200+math.cos(a)*L,y+math.sin(a)*L)],"#aab2a0",1.4)
+            for j in range(1,5):
+                px=200+math.cos(a)*L*j/5; py=y+math.sin(a)*L*j/5
+                for sd in (-1,1): s.leaf(px,py,16,6,math.degrees(a)+sd*50,"#b9c0ae",vein=False)
+    for (x2,y2) in [(150,170),(250,170),(170,130),(230,130),(200,110)]:
+        s.stem([(200,250),(x2,y2)],"#9aa08a",1.2)
+        for k in range(6): s.circle(x2+(k%2)*6-3,y2+k*12-30,3.2,"#e3c95a")
+    return s.svg("Artemisia absinthium")
+def smreka():
+    s=S(); s.stem([(110,505),(170,300),(300,120)],WOOD,3)
+    for t in [i/9 for i in range(1,9)]:
+        x=(1-t)**2*110+2*(1-t)*t*170+t*t*300; y=(1-t)**2*505+2*(1-t)*t*300+t*t*120
+        for side in (-1,1):
+            a=math.radians(-60+side*70); L=70*(1-t*.5)
+            ex,ey=x+math.cos(a)*L,y+math.sin(a)*L
+            s.stem([(x,y),(ex,ey)],WOOD,1.4)
+            for j in range(1,13):
+                px=x+(ex-x)*j/13; py=y+(ey-y)*j/13
+                for sd in (-1,1): s.stem([(px,py),(px+math.cos(a+sd*1.0)*7,py+math.sin(a+sd*1.0)*7)],"#3f5a3a",1.2)
+    for (x,y) in [(200,300),(250,230)]:
+        s.ellipse(x,y+30,11,28,8,"#8a5a3a")
+        for k in range(6): s.add(f'<path d="M{f(x-10)} {f(y+10+k*8)}q10 4 20 0" fill="none" stroke="#5a3a22" stroke-width=".9"/>')
+    return s.svg("Picea abies")
+def bor():
+    s=S(); s.stem([(140,505),(180,320),(260,140)],WOOD,3.2)
+    for (x,y) in [(165,400),(185,320),(210,250),(240,180),(258,145)]:
+        for k in range(9):
+            a=math.radians(-160+k*17); L=60
+            s.stem([(x,y),(x+math.cos(a)*L,y+math.sin(a)*L)],"#4f6b3f",1.3)
+            s.stem([(x,y),(x+math.cos(a+.05)*L*.95,y+math.sin(a+.05)*L*.95)],"#5f7b4f",1.0)
+    s.ellipse(120,360,14,24,-20,"#8a6a4a")
+    for k in range(5): s.add(f'<path d="M{f(108)} {f(345+k*8)}l24 4" stroke="#5a3a22" stroke-width=".9"/>')
+    return s.svg("Pinus sylvestris")
+
+for k,fn in [("pelin",pelin),("smreka",smreka),("bor",bor),("kopriva",kopriva),("cicak",cicak),("ruzmarin",ruzmarin),("menta",menta),("hajducka",hajducka),("bokvica",bokvica),("sipak",sipak)]:
     open(os.path.join(OUT,k+".svg"),"w").write(fn())
 print("ok")
