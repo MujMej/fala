@@ -1,6 +1,6 @@
 """Automatski test sajta fala: pokreće sajt lokalno i prolazi kroz njega kao kupac.
 Pokretanje: python3 test_sajt.py"""
-import http.server, threading, functools, urllib.parse, pathlib
+import json, http.server, threading, functools, urllib.parse, pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).parent
@@ -136,6 +136,9 @@ with sync_playwright() as p:
     pg.locator("#send").click(no_wait_after=True); pg.wait_for_timeout(150)
     check("Za poštu bez adrese javlja grešku", "adresu" in pg.inner_text("#err"), pg.inner_text("#err"))
     pg.fill("#f-addr", "Ulica 1"); pg.fill("#f-city", "Banja Luka"); pg.fill("#f-note", "Za mamu")
+    check("Dok kupac kuca, link ne sadrži lične podatke", "Test" not in (pg.get_attribute("#send", "href") or ""), pg.get_attribute("#send", "href"))
+    pg.evaluate("document.getElementById('send').addEventListener('click', e => e.preventDefault())")
+    pg.locator("#send").click(no_wait_after=True); pg.wait_for_timeout(150)
     m = msg_of(pg)
     check("WhatsApp poruka ima proizvod, količinu i ukupno",
           "2 × Piling: pačuli i žalfija, 350 g = 50 KM" in m and "Ukupno: 63 KM" in m and "Za mamu" in m, m.replace("\n", " | ")[:160])
@@ -147,6 +150,9 @@ with sync_playwright() as p:
     # 7. količina na nulu briše stavku
     pg.click('[data-q="0"][data-d="-1"]'); pg.click('[data-q="0"][data-d="-1"]')
     check("Smanjenje na 0 briše proizvod iz korpe", pg.inner_text("#count") == "0")
+    check("Prazna korpa: ukupno 0 KM i bez dostave i pakovanja", pg.inner_text("#s-total") == "0 KM" and pg.inner_text("#s-extra") == "0 KM", pg.inner_text("#s-total") + " / " + pg.inner_text("#s-extra"))
+    pg.locator("#send").click(no_wait_after=True, force=True); pg.wait_for_timeout(150)
+    check("Prazna korpa se ne može naručiti", "prazna" in pg.inner_text("#err").lower(), pg.inner_text("#err"))
     pg.click("#closeCart")
 
     # 8. pokušaj podmetanja lažne cijene i koda kroz preglednik
@@ -273,7 +279,30 @@ with sync_playwright() as p:
     m.click("#openCart")
     check("Korpa na telefonu staje u ekran", m.evaluate("document.getElementById('drawer').getBoundingClientRect().width") <= 360)
 
-    # 12. sigurnosna zaglavlja
+    # 12. otpornost: loši linkovi i oštećena korpa
+    r = b.new_page(); rerr = []
+    r.on("pageerror", lambda e: rerr.append(str(e)))
+    r.goto(URL + "#%E0%A4%A"); r.wait_for_timeout(300)
+    check("Neispravan link (#%E0%A4%A) ne ruši stranicu", not rerr and r.is_visible("#sta-je"), "; ".join(rerr)[:120])
+    r.goto(URL + "#biljka-nepostoji"); r.evaluate("location.reload()"); r.wait_for_timeout(400)
+    check("Nepoznata biljka vodi na listu biljaka", r.is_visible("#bilje") and not r.is_visible("#pdetail"))
+    r.goto(URL); r.evaluate("""localStorage.setItem('fala-korpa', JSON.stringify([null, 5, 'x', {id: 1}, {id:'nema-ga', qty: 3}, {id:'bb-krofna-100g', qty: 9999}]))""")
+    rerr.clear(); r.reload(); r.wait_for_timeout(400)
+    check("Oštećena korpa iz preglednika ne ruši stranicu", not rerr and r.inner_text("#count") == "99", "; ".join(rerr)[:120] + " count=" + r.inner_text("#count"))
+    r.evaluate("localStorage.setItem('fala-korpa', '{nije json')"); rerr.clear(); r.reload(); r.wait_for_timeout(300)
+    check("Korpa koja nije JSON se tiho isprazni", not rerr and r.inner_text("#count") == "0")
+    r.evaluate("localStorage.removeItem('fala-korpa')"); r.close()
+
+    # 13. podaci i cijene
+    full = (ROOT / "index.html").read_text()
+    check("Imanje: 8.940 m² (ne 8.960)", "8.940 m²" in full and "8.960" not in full)
+    cat = {x["id"]: x for v in json.loads((ROOT / "src/proizvodi.json").read_text()).values() if isinstance(v, list) for x in v}
+    check("Cijene: kuglica za stopala 2, bathbomb 3, krofna 5 KM",
+          cat["foot-single"]["price"] == 2 and cat["bb-bathbomb-50g"]["price"] == 3 and cat["bb-krofna-100g"]["price"] == 5)
+    check("Nema mini balzama ni soli od 100 i 300 g", not any(k in cat for k in ["balm-mini-5g", "refill-100g", "refill-300g"]))
+    check("robots.txt, sitemap.xml i llms.txt postoje", all((ROOT / f).exists() for f in ["robots.txt", "sitemap.xml", "llms.txt"]))
+
+    # 14. sigurnosna zaglavlja
     html = (ROOT / "index.html").read_text()
     check("Stranica ima Content-Security-Policy", "Content-Security-Policy" in html)
     check("Nema skrivenih ključeva ni lozinki u kodu",

@@ -591,7 +591,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <p class="eyebrow">Imanje u Aleksićima · skoro 9 dunuma</p>
         <h2>Stari voćnjak koji ponovo raste</h2>
-        <p class="lede">Imanje je u selu Aleksići, u zaseoku Obala, i prostire se na skoro 9 dunuma (8.960 m²): stari voćnjak na neravnom terenu i bagremova šuma, s ulazom s jugozapadne strane. Zarastao, skoro stogodišnji voćnjak obnavljam korak po korak, u skladu s prirodom. Zdrava stara stabla ostaju, a novi voćnjak čine višnje i trešnje. Oko njih sadim ljekovito bilje koje privlači pčele i štiti voće: lavandu, kamilicu, neven, žalfiju i majčinu dušicu, a na ulazu aleju jorgovana. Dio imanja ostaje šuma, a u bagremovoj šumi uskoro će biti i pčele.</p>
+        <p class="lede">Imanje je u selu Aleksići, u zaseoku Obala, i prostire se na skoro 9 dunuma (8.940 m²): stari voćnjak na neravnom terenu i bagremova šuma, s ulazom s jugozapadne strane. Zarastao, skoro stogodišnji voćnjak obnavljam korak po korak, u skladu s prirodom. Zdrava stara stabla ostaju, a novi voćnjak čine višnje i trešnje. Oko njih sadim ljekovito bilje koje privlači pčele i štiti voće: lavandu, kamilicu, neven, žalfiju i majčinu dušicu, a na ulazu aleju jorgovana. Dio imanja ostaje šuma, a u bagremovoj šumi uskoro će biti i pčele.</p>
         <div class="plants" aria-label="Šta se sadi">
           <span>višnja</span><span>trešnja</span><span>jabuka</span><span>kruška</span><span>šljiva</span><span>orah</span><span>jorgovan</span><span>lavanda</span><span>kamilica</span><span>neven</span><span>žalfija</span><span>majčina dušica</span><span>matoduh</span><span>kantarion</span><span>šafran</span>
         </div>
@@ -1099,6 +1099,7 @@ GRIDS.forEach(g => g.addEventListener("click", e => {
 /* Korpa čuva samo šifru, varijantu, veličinu i količinu. Naziv, slika i cijena se uvijek
    računaju iz kataloga, pa izmijenjena korpa u pregledniku ne može promijeniti cijenu. */
 function resolve(it){
+  if (!it || typeof it !== "object" || typeof it.id !== "string") return null;
   const p = products.find(x => x.id === it.id && x.kind === "buy");
   if (!p) return null;
   const variant = p.variants && p.variants.includes(it.variant) ? it.variant : (p.variants ? p.variants[0] : "");
@@ -1125,7 +1126,8 @@ function addItem(it){
 const $ = id => document.getElementById(id);
 function totals(){
   const items = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const gift = +$("f-gift").value;
+  if (!cart.length) return {items: 0, gift: 0, ship: 0, total: 0};
+  const gift = [0, 2, 5].includes(+$("f-gift").value) ? +$("f-gift").value : 0;
   const ship = $("f-ship").value === "post" ? ($("f-pay").value === "bank" ? 8 : 10) : 0;
   return {items, gift, ship, total: items + gift + ship};
 }
@@ -1136,7 +1138,8 @@ function renderCart(){
   $("s-items").textContent = t.items + " KM";
   $("s-extra").textContent = (t.gift + t.ship) + " KM";
   $("s-total").textContent = t.total + " KM";
-  $("send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message());
+  $("send").href = "#";
+  $("send").setAttribute("aria-disabled", cart.length ? "false" : "true");
 }
 const orderNo = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return "F-" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()); };
 const shipText = () => $("f-ship").value === "post" ? "Pošta BiH, " + ($("f-pay").value === "bank" ? "uplata na račun" : "pouzećem") : "Banja Luka, preuzimanje";
@@ -1196,7 +1199,9 @@ const missing = () => !cart.length ? "Korpa je prazna." : !$("f-name").value.tri
 $("send").addEventListener("click", e => {
   const miss = missing();
   $("err").hidden = !miss; $("err").textContent = miss;
-  if (miss) e.preventDefault();
+  if (miss) { e.preventDefault(); return; }
+  /* WhatsApp link s podacima pravi se tek na klik, nikad dok kupac kuca */
+  $("send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message());
 });
 $("slika").addEventListener("click", async () => {
   const miss = missing(); $("err").hidden = !miss; $("err").textContent = miss; if (miss) return;
@@ -1217,12 +1222,14 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { openCart(f
 /* stranice */
 const PAGES = ["pocetna","granap","bilje","kreativno","nura","imanje","saradnja","kontakt"];
 function route(){
-  let h = decodeURIComponent(location.hash.slice(1)) || "pocetna";
+  let h;
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ""; }
+  h = h || "pocetna";
   if (h === "prodavnica") h = "granap";
   let target = null, page = h;
   const pm = h.match(/^biljka-([a-z]+)$/);
   if (pm && showPlant(pm[1])) { page = "bilje"; target = $("pdetail"); }
-  else { hidePlant(); }
+  else { hidePlant(); if (pm) { page = "bilje"; target = $("bilje"); } }
   if (!pm && !PAGES.includes(h)) {
     target = /^[\w-]+$/.test(h) ? document.getElementById(h) : null;
     const holder = target && target.closest("[data-page]");
@@ -1648,7 +1655,7 @@ const STANJE = [
   {s:"gotovo", t:"Struja na imanju", w:"decembar 2026.", d:"Imanje ima struju. To je osnova za sve ostalo: vodu, sušenje bilja i kuću."},
   {s:"gotovo", t:"Jorgovani naručeni", w:"oktobar 2026.", d:"Za aleju na ulazu u imanje."},
   {s:"gotovo", t:"Mjesto za kuću obilježeno", w:"2026.", d:"Iskolčena pozicija kuće i iskopane prve rupe za temelje."},
-  {s:"gotovo", t:"Imanje u Aleksićima", w:"2026.", d:"Skoro 9 dunuma (8.960 m²) u Aleksićima: zarastao, skoro stogodišnji voćnjak i bagremova šuma."}
+  {s:"gotovo", t:"Imanje u Aleksićima", w:"2026.", d:"Skoro 9 dunuma (8.940 m²) u Aleksićima: zarastao, skoro stogodišnji voćnjak i bagremova šuma."}
 ];
 const ST_NAME = {gotovo:"urađeno", utoku:"u toku", slijedi:"slijedi"};
 const stDone = STANJE.filter(x => x.s === "gotovo").length, stNow = STANJE.filter(x => x.s === "utoku").length;
@@ -1879,7 +1886,7 @@ function addSet(items){
   items.filter(i => i.p.kind === "buy").forEach(i => addItem({id: i.p.id, variant: i.v || "", size: i.size || (i.p.sizeOptions ? i.p.sizeOptions[0].label : "")}));
 }
 let lastSets = [], lastQ = "", lastPair = null;
-const PAIR = {piling:"acc-washcloth", balzam:"guzilica-40g", stopala:"refill-100g", bathbomb:"foot-single", parfem:"acc-mini-ceger", djeca:"kids-duckbomb-pack"};
+const PAIR = {piling:"acc-washcloth", balzam:"guzilica-40g", stopala:"refill-200g", bathbomb:"foot-single", parfem:"acc-mini-ceger", djeca:"kids-duckbomb-pack"};
 const HAIRMIX = [
   {v:"Šumska snaga (ružmarin, kopriva i ricinus)", re:/rijetk|tank|opad|slab|krhk|lomi/, d:"Ružmarin i kopriva se tradicionalno koriste u njezi vlasišta, a ricinus daje kosi težinu i sjaj."},
   {v:"Tamni sjaj (korijen čička, list oraha i lavanda)", re:/tamn|sjaj|mat\b|bez sjaja|crn/, d:"Čičak i orah se tradicionalno koriste za sjaj tamne kose. List oraha može blago zatamniti svijetlu i sijedu kosu."},

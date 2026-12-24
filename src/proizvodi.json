@@ -3,7 +3,7 @@
   {
    "id": "bb-bathbomb-50g",
    "name": "Bathbomb kuglica",
-   "price": 5,
+   "price": 3,
    "size": "do 50 g",
    "variants": [
     "Lavanda",
@@ -40,7 +40,7 @@
   {
    "id": "bb-krofna-100g",
    "name": "Bathbomb krofna",
-   "price": 10,
+   "price": 5,
    "size": "do 100 g",
    "variants": [
     "Lavanda",
@@ -77,16 +77,6 @@
  ],
  "balms": [
   {
-   "id": "balm-mini-5g",
-   "name": "Balzam, mini",
-   "price": 5,
-   "size": "5 g",
-   "desc": "Prirodni balzam za suhu i osjetljivu kožu.",
-   "details": "Mali praktični balzam za njegu usana, ruku, suhih dijelova laktova, peta i drugih osjetljivih zona kože.",
-   "image": "images/balsam5g.png",
-   "prio": 3
-  },
-  {
    "id": "balm-regular-55g",
    "name": "Balzam",
    "price": 15,
@@ -113,32 +103,6 @@
  ],
  "refillBaths": [
   {
-   "id": "refill-100g",
-   "name": "Soli za stopala, 100 g",
-   "price": 10,
-   "size": "100 g",
-   "variants": [
-    "Lavanda",
-    "Pepermint",
-    "Citrus",
-    "Hibiskus + Ruža + Jasmin",
-    "Kamilica + Neven + Kantarion",
-    "Vanila + Kokos"
-   ],
-   "desc": "Prhka kupka sa više soli i bilja, s drvenom kašičicom.",
-   "details": "Odličan izbor za one koji nemaju kadu, žele kupku za lavor ili vole sami dozirati količinu proizvoda. Dolazi u prirodnoj kesici sa drvenom kašičicom.",
-   "image": "images/refill-main.png",
-   "variantImages": {
-    "Lavanda": "images/refill-lavanda.png",
-    "Pepermint": "images/refill-pepermint.png",
-    "Citrus": "images/refill-citrus.png",
-    "Hibiskus + Ruža + Jasmin": "images/refill-hibiskus-ruza-jasmin.png",
-    "Kamilica + Neven + Kantarion": "images/refill-kamilica-neven-kantarion.png",
-    "Vanila + Kokos": "images/refill-vanila-kokos.png"
-   },
-   "prio": 3
-  },
-  {
    "id": "refill-200g",
    "name": "Soli za stopala, 200 g",
    "price": 19,
@@ -152,33 +116,7 @@
     "Vanila + Kokos"
    ],
    "desc": "Prhka kupka sa više soli i bilja, s drvenom kašičicom.",
-   "details": "Veće pakovanje refill kupke za više korištenja, za lavor, stopala ili lične rituale kupanja bez kade.",
-   "image": "images/refill-main.png",
-   "variantImages": {
-    "Lavanda": "images/refill-lavanda.png",
-    "Pepermint": "images/refill-pepermint.png",
-    "Citrus": "images/refill-citrus.png",
-    "Hibiskus + Ruža + Jasmin": "images/refill-hibiskus-ruza-jasmin.png",
-    "Kamilica + Neven + Kantarion": "images/refill-kamilica-neven-kantarion.png",
-    "Vanila + Kokos": "images/refill-vanila-kokos.png"
-   },
-   "prio": 3
-  },
-  {
-   "id": "refill-300g",
-   "name": "Soli za stopala, 300 g",
-   "price": 28,
-   "size": "300 g",
-   "variants": [
-    "Lavanda",
-    "Pepermint",
-    "Citrus",
-    "Hibiskus + Ruža + Jasmin",
-    "Kamilica + Neven + Kantarion",
-    "Vanila + Kokos"
-   ],
-   "desc": "Najveće refill pakovanje za više rituala kupanja.",
-   "details": "Najveće refill pakovanje za one koji žele duže korištenje, češću upotrebu ili veću količinu proizvoda za kućne spa rituale.",
+   "details": "Kombinacija suhog bilja, mlijeka u prahu, sode, Epsom soli i morske soli, s malo ulja i limunske kiseline: isti sastojci kao u bathbombi, samo u drugom omjeru. Za lavor ili stopala, s drvenom kašičicom.",
    "image": "images/refill-main.png",
    "variantImages": {
     "Lavanda": "images/refill-lavanda.png",
@@ -540,7 +478,7 @@
    "id": "acc-mini-ceger",
    "name": "Mali ceger s printom",
    "price": 14,
-   "size": "prečnik 30 cm",
+   "size": "oko 21 × 22 cm (dijagonala 30 cm)",
    "desc": "Mali platneni ceger s mojim crtežom. Stane balzam, ključevi, novčanik i dobra volja.",
    "details": "Platno s crvenim ručkama, prečnik 30 cm. Print je moj crtež, prenesen na platno peglom. Prati se ručno, naopako, i ne pegla se preko printa.",
    "image": "images/ceger-mali.png",
